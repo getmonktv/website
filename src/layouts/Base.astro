@@ -15,7 +15,8 @@ interface Props {
 const { lang, path, title, description } = Astro.props;
 const t = strings[lang];
 const other = langs.find((l) => l !== lang)!;
-const abs = (p: string) => new URL(p, Astro.site).href;
+const site = Astro.site;
+const abs = (p: string) => new URL(p, site).href;
 ---
 
 <!doctype html>
@@ -29,7 +30,7 @@ const abs = (p: string) => new URL(p, Astro.site).href;
     <meta name="theme-color" content="#F2EBDD" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0F0D0B" media="(prefers-color-scheme: dark)" />
     {
-      path === null ? (
+      !site ? null : path === null ? (
         <meta name="robots" content="noindex" />
       ) : (
         <>
@@ -48,10 +49,16 @@ const abs = (p: string) => new URL(p, Astro.site).href;
     <meta property="og:site_name" content="MonkTV" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={abs(asset('brand/card-link-1200.png'))} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="MonkTV" />
+    {
+      site && (
+        <>
+          <meta property="og:image" content={abs(asset('brand/card-link-1200.png'))} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content="MonkTV" />
+        </>
+      )
+    }
     <meta property="og:locale" content={lang === 'it' ? 'it_IT' : 'en_GB'} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
