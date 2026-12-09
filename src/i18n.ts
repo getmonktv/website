@@ -115,7 +115,7 @@ const en = {
     logoTitle: 'The logo',
     logo: 'The logo is a monk drawn with a single brush stroke. In the app, his face also shows what is happening. Try it:',
     moods: { still: 'Idle', drawing: 'Loading', 'one-eye-open': 'Something went wrong', awake: 'Ready' },
-    moodLabel: 'The MonkTV logo, showing the chosen state',
+    moodLabel: 'The MonkTV logo',
   },
   faq: {
     title: 'Questions and answers · MonkTV',
@@ -277,7 +277,7 @@ const it: Strings = {
     logoTitle: 'Il logo',
     logo: 'Il logo è un monaco disegnato con un solo tratto di pennello. Nell’app il suo volto mostra anche cosa sta succedendo. Prova:',
     moods: { still: 'In attesa', drawing: 'Caricamento', 'one-eye-open': 'Qualcosa è andato storto', awake: 'Pronto' },
-    moodLabel: 'Il logo di MonkTV, nello stato scelto',
+    moodLabel: 'Il logo di MonkTV',
   },
   faq: {
     title: 'Domande e risposte · MonkTV',

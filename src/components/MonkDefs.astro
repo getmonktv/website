@@ -6,6 +6,7 @@ import still from '../assets/mark/still.svg?raw';
 import awake from '../assets/mark/awake.svg?raw';
 import oneEyeOpen from '../assets/mark/one-eye-open.svg?raw';
 import drawing from '../assets/mark/drawing.svg?raw';
+import drawingPose from '../assets/mark/drawing-pose.svg?raw';
 import rule from '../assets/mark/rule.svg?raw';
 
 const layer = (svg: string, id: string): string => {
@@ -23,6 +24,7 @@ const layers = {
   'm-eye-right': layer(oneEyeOpen, 'eye-right'),
   'm-play': layer(still, 'seal'),
   'm-arc': layer(drawing, 'arc'),
+  'm-pose': layer(drawingPose, 'pose'),
   'm-rule': inner(rule),
 };
 ---
@@ -31,6 +33,8 @@ const layers = {
   <defs>
     <clipPath id="m-right" clipPathUnits="userSpaceOnUse"><rect x="100" y="-50" width="150" height="300"></rect></clipPath>
     <clipPath id="m-left" clipPathUnits="userSpaceOnUse"><rect x="-50" y="-50" width="150" height="300"></rect></clipPath>
+    <!-- The second half's fixed edge reaches half a unit past the first's, so the two leave no hairline (Monk.astro). -->
+    <clipPath id="m-left-out" clipPathUnits="userSpaceOnUse"><rect x="-50" y="-50" width="150.5" height="300"></rect></clipPath>
     {Object.entries(layers).map(([id, paths]) => <g id={id} set:html={paths} />)}
   </defs>
 </svg>

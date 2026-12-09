@@ -30,7 +30,9 @@ const abs = (p: string) => new URL(p, site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
+    </script>
     <meta name="theme-color" content="#F2EBDD" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0F0D0B" media="(prefers-color-scheme: dark)" />
     {

@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { mood, launch, ring, label, class: cls, ...data } = Astro.props;
-const half = (side: 'a' | 'b') => `url(#m-${side === 'a' ? 'right' : 'left'})`;
+const half = (side: 'a' | 'b', fixed = false) => `url(#m-${side === 'a' ? 'right' : fixed ? 'left-out' : 'left'})`;
 ---
 
 <svg
@@ -36,7 +36,7 @@ const half = (side: 'a' | 'b') => `url(#m-${side === 'a' ? 'right' : 'left'})`;
           <g class="m-wipe">
             <g transform="rotate(293 100 100)">
               {(['a', 'b'] as const).map((side) => (
-                <g clip-path={half(side)}>
+                <g clip-path={half(side, true)} class={`m-half-${side}`}>
                   <g class={`m-rot m-rot-${side}`}>
                     <g clip-path={half(side)}>
                       <g class={`m-rot m-ctr-${side}`}>
@@ -56,6 +56,7 @@ const half = (side: 'a' | 'b') => `url(#m-${side === 'a' ? 'right' : 'left'})`;
     {
       !ring && (
         <>
+          <use href="#m-pose" class="m-pose" />
           <use href="#m-lids" class="m-lids" />
           <use href="#m-lid-left" class="m-lidl" />
           {launch && <use href="#m-lids" class="m-blink-lids" />}

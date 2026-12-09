@@ -1,5 +1,6 @@
 /* The monk's moods and verbs, as MonkTV's docs/motion.md times them: only opacity and transform, from the
-   origins of docs/design.md › Layers. With reduced motion a mood swaps with a fade and nothing turns or grows. */
+   origins of docs/design.md › Layers. Enter-only: what a mood shows arrives with its verb, what it hides goes at once
+   (the eyes closing: a 120 ms crossfade). With reduced motion a mood swaps with fades and Drawing is its pose. */
 
 .defs {
   position: absolute;
@@ -25,12 +26,14 @@
 
 /* Every layer starts hidden; the mood shows its own. */
 .m-arc,
+.m-pose,
 .m-lids,
 .m-lidl,
 .m-eyes,
 .m-eyer,
 .m-stone,
-.m-seal {
+.m-seal,
+.m-blink-lids {
   opacity: 0;
 }
 
@@ -38,41 +41,66 @@
   display: none;
 }
 
-.m-blink-lids {
-  opacity: 0;
-}
-
 .m-ring {
   transition: opacity 180ms linear;
 }
 
+/* Lids: gone in 80 linear as he wakes, back in 120 linear as he closes his eyes. */
 .m-lids,
 .m-lidl {
   transition: opacity 80ms linear;
 }
 
-/* Wake: the domed eyes grow from their centres' height, 160 ENTER. */
-.m-eyes,
-.m-eyer {
-  transform: scaleY(0.2);
-  transform-origin: 100px 119px;
-  transition:
-    opacity 160ms var(--enter),
-    transform 160ms var(--enter);
+[data-mood='still'] .m-lids,
+[data-mood='drawing'] .m-lids,
+[data-mood='one-eye-open'] .m-lidl {
+  opacity: 1;
+  transition-duration: 120ms;
 }
 
-/* Stamp: the Play lands from 1.7 with an overshoot, from the board's (110, 79). */
+/* Wake: the domed eyes grow from their centres' height (scaleY 0.2 → 1, 160 ENTER); closing, they fade in 120. */
+.m-eyes,
+.m-eyer {
+  transform-origin: 100px 119px;
+  transition: opacity 120ms linear;
+}
+
+[data-mood='awake'] .m-eyes,
+[data-mood='one-eye-open'] .m-eyer {
+  opacity: 1;
+  transition: opacity 160ms var(--enter);
+}
+
+/* The Play: Stone under Seal. Stamp: the Seal lands from 1.7 with an overshoot, from the board's (110, 79); it goes at
+   once. Back from One eye open it fades in over the Stone one (already unscaled there), which leaves once it is
+   opaque. */
 .m-seal {
   fill: #e0432a;
   transform: scale(1.7);
   transform-origin: 110px 79px;
+}
+
+[data-mood='still'] .m-seal,
+[data-mood='awake'] .m-seal {
+  opacity: 1;
+  transform: none;
   transition:
     opacity 160ms linear,
     transform 320ms var(--stamp);
 }
 
+[data-mood='one-eye-open'] .m-seal {
+  transform: none;
+}
+
 .m-stone {
   fill: #7a7166;
+  transition: opacity 0s linear 160ms;
+}
+
+[data-mood='one-eye-open'] .m-stone {
+  opacity: 1;
+  transition-delay: 0s;
 }
 
 /* Draw: the ensō's first third turns about the centre over the ensō at 20 %. */
@@ -80,37 +108,14 @@
   transform-origin: 100px 100px;
 }
 
-[data-mood='still'] .m-lids,
-[data-mood='drawing'] .m-lids,
-[data-mood='one-eye-open'] .m-lidl,
-[data-mood='one-eye-open'] .m-stone,
-[data-mood='drawing'] .m-arc {
-  opacity: 1;
-}
-
-[data-mood='awake'] .m-eyes,
-[data-mood='one-eye-open'] .m-eyer,
-[data-mood='still'] .m-seal,
-[data-mood='awake'] .m-seal {
-  opacity: 1;
-  transform: none;
-}
-
-/* Leaving One eye open, the red Play comes back over the Stone one without a stamp. */
-[data-mood='one-eye-open'] .m-seal {
-  transform: none;
-}
-
-[data-mood='drawing'] .m-ring {
-  opacity: 0.2;
-}
-
-.ring .m-ring {
-  opacity: 0.2;
-}
-
+[data-mood='drawing'] .m-arc,
 .ring .m-arc {
   opacity: 1;
+}
+
+[data-mood='drawing'] .m-ring,
+.ring .m-ring {
+  opacity: 0.2;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -119,8 +124,13 @@
     animation: m-lap 1400ms var(--lap) infinite;
   }
 
+  [data-mood='awake'] .m-eyes,
+  [data-mood='one-eye-open'] .m-eyer {
+    animation: m-grow 160ms var(--enter);
+  }
+
   /* The launch: off (ink at .4, the Play Stone), the ensō wiped in from the brush start, then he lights up, the Play
-     is stamped and he wakes. Then he blinks now and then, the one loop while he is in view. */
+     is stamped and he wakes; one blink a little later, and he stays still. */
   .launch .m-wipe {
     display: inline;
     animation: m-out 0s 720ms both;
@@ -136,6 +146,10 @@
   }
   .launch .m-ctr-a {
     animation: m-unturn 270ms var(--wipe-in) 150ms both;
+  }
+  /* Hidden until its turn: its fixed edge overlaps the first half's by half a unit. */
+  .launch .m-half-b {
+    animation: m-in 0s 420ms both;
   }
   .launch .m-rot-b {
     animation: m-turn 300ms var(--wipe-out) 420ms both;
@@ -160,27 +174,20 @@
   }
   .launch .m-blink-eyes {
     transform-origin: 100px 119px;
-  }
-  .launch .m-blink-eyes {
-    animation: m-blink-eyes 7s linear 3s infinite;
+    animation: m-blink-eyes 340ms linear 3200ms both;
   }
   .launch .m-blink-lids {
-    animation: m-blink-lids 7s linear 3s infinite;
-  }
-  .launch.paused .m-blink-eyes,
-  .launch.paused .m-blink-lids {
-    animation-play-state: paused;
+    animation: m-blink-lids 340ms linear 3200ms both;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .monk * {
-    transition-property: opacity !important;
+  [data-mood='drawing'] .m-arc,
+  [data-mood='drawing'] .m-ring {
+    opacity: 0;
   }
-  .m-eyes,
-  .m-eyer,
-  .m-seal {
-    transform: none;
+  [data-mood='drawing'] .m-pose {
+    opacity: 1;
   }
 }
 
@@ -229,6 +236,11 @@
     opacity: 1;
   }
 }
+@keyframes m-grow {
+  from {
+    transform: scaleY(0.2);
+  }
+}
 @keyframes m-wake {
   from {
     opacity: 0;
@@ -249,34 +261,38 @@
     transform: none;
   }
 }
+/* A blink: the lids for a moment, then the eyes wake again. */
 @keyframes m-blink-eyes {
-  95% {
+  0%,
+  10% {
     opacity: 1;
-    transform: scaleY(1);
+    transform: none;
   }
-  96.7% {
+  45% {
     opacity: 0;
-    transform: scaleY(1);
+    transform: none;
   }
-  97.5% {
+  60% {
     opacity: 0;
     transform: scaleY(0.2);
     animation-timing-function: cubic-bezier(0.05, 0.7, 0.1, 1);
   }
-  99.8% {
+  100% {
     opacity: 1;
-    transform: scaleY(1);
+    transform: none;
   }
 }
 @keyframes m-blink-lids {
-  95% {
+  0%,
+  10% {
     opacity: 0;
   }
-  96.7%,
-  97.5% {
+  45%,
+  60% {
     opacity: 1;
   }
-  98.6% {
+  85%,
+  100% {
     opacity: 0;
   }
 }
