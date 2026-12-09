@@ -32,7 +32,7 @@ const en = {
       'A free, open-source player for your IPTV subscription, M3U playlists, Jellyfin server and Stremio add-ons, on phones, tablets, TVs, computers and the web.',
     heroAlt: 'MonkTV',
     h1: 'Movies, series and live TV from your own sources',
-    lede: 'MonkTV turns your IPTV subscription, M3U playlists, Jellyfin server and Stremio add-ons into one library, with posters, a TV guide and a player that works the same on phones, tablets, TVs, computers and the web.',
+    lede: 'MonkTV turns your IPTV subscription, M3U playlists, Jellyfin server and Stremio add-ons into one library, with posters, a TV guide and a player, on phones, tablets, TVs, computers and the web.',
     get: 'Get MonkTV',
     code: 'Source code',
     version: 'Version 0.1.0 alpha · Free and open source',
@@ -52,19 +52,19 @@ const en = {
       },
       {
         title: 'Live TV with a guide',
-        body: 'Channels by category, a TV guide, catch-up where your provider offers it, pause and rewind on live channels. Big channel lists stay fast, even on old TVs.',
+        body: 'Channels by category, a TV guide, catch-up where your provider offers it, and pause on live channels. Channel lists load a page at a time, so even very long ones open quickly.',
       },
       {
         title: 'A player with what you need',
-        body: 'Audio and subtitle tracks, subtitles from add-ons, playback speed, skip intro and recap, the next episode and picture in picture.',
+        body: 'Audio and subtitle tracks, playback speed, the next episode, and picture in picture on phones, tablets, computers and browsers. On many devices you can also add subtitles from add-ons and skip intros and recaps.',
       },
       {
         title: 'Profiles and your library',
-        body: 'Profiles with avatars, kids profiles and a PIN. Continue watching, a Watchlist, Favourites and lists of your own.',
+        body: 'Profiles with avatars, kids profiles without adult content or settings, and a PIN. Continue watching, a Watchlist, Favourites and lists of your own.',
       },
       {
         title: 'Every device',
-        body: 'iPhone, iPad, Android, Android TV, Fire TV, Apple TV, Samsung, LG and Hisense TVs, macOS, Windows, Linux and the browser, with the same features on each. In English and Italian.',
+        body: 'iPhone, iPad, Android, Android TV, Fire TV, Apple TV, Samsung, LG and Hisense TVs, macOS, Windows, Linux and the browser, as one app with the same look on each. In English and Italian.',
       },
     ],
     screensTitle: 'Screens',
@@ -76,6 +76,15 @@ const en = {
       phoneHome: 'Home on a phone',
       phoneTitle: 'A title on a phone',
       browser: 'Home in a browser',
+    },
+    screensAlt: {
+      home: 'Home on a TV: a featured film above rows of posters',
+      title: 'A film’s page on a TV, with Play, its description and similar titles',
+      guide: 'The TV guide on a TV: channels on the left, programmes by time',
+      player: 'A film playing on a TV, with the player’s controls',
+      phoneHome: 'Home on a phone, light theme: a featured film and rows of posters',
+      phoneTitle: 'A film’s page on a phone, light theme, with Play and Sources',
+      browser: 'Home in a browser, light theme: a featured film above a row of posters',
     },
     getTitle: 'Get it',
     getIntro: `Builds are on the ${a(links.releases, 'releases page')} on GitHub. For a device without one yet, you can ${a(links.build, 'build MonkTV yourself')}.`,
@@ -118,7 +127,7 @@ const en = {
       },
       {
         q: 'Which sources can I add?',
-        a: 'Xtream accounts, M3U playlists, Stalker portals, Jellyfin servers and Stremio add-ons. Add as many as you want and choose their order: Play tries them in that order, and the title page lets you pick any of them.',
+        a: 'Xtream accounts, M3U playlists, Stalker portals (in the apps for iPhone, iPad, Android, Android TV, Apple TV and Fire TV), Jellyfin servers and Stremio add-ons. Add as many as you want and choose their order: Play tries them in that order, and the title page lets you pick any of them.',
       },
       {
         q: 'Where do posters and descriptions come from?',
@@ -139,6 +148,10 @@ const en = {
       {
         q: 'Which devices does it run on?',
         a: `Phones, tablets, TVs, computers and the browser. The ${a('../#get', 'list of devices')} says how far each one has been tested.`,
+      },
+      {
+        q: 'Does MonkTV do the same on every device?',
+        a: 'It looks and works the same, but a few things depend on what the device allows. Stalker portals need the apps for iPhone, iPad, Android, Android TV, Apple TV or Fire TV: browsers, Samsung, LG and Hisense TVs and the desktop app cannot connect to them. Picture in picture is not on TVs. Subtitles from add-ons and skipping intros and recaps are not on every device yet.',
       },
       {
         q: 'Is it stable?',
@@ -177,10 +190,10 @@ const it: Strings = {
   home: {
     title: 'MonkTV: film, serie e TV in diretta dalle tue fonti',
     description:
-      'Un player gratuito e open source per il tuo abbonamento IPTV, le playlist M3U, il server Jellyfin e gli add-on Stremio, su telefoni, tablet, TV, computer e web.',
+      'Un player gratuito e open source per il tuo abbonamento IPTV, le playlist M3U, il server Jellyfin e gli add-on Stremio, su telefoni, tablet, TV, computer e browser.',
     heroAlt: 'MonkTV',
     h1: 'Film, serie e TV in diretta dalle tue fonti',
-    lede: 'MonkTV riunisce il tuo abbonamento IPTV, le playlist M3U, il server Jellyfin e gli add-on Stremio in un’unica libreria, con locandine, guida TV e un player che funziona allo stesso modo su telefoni, tablet, TV, computer e web.',
+    lede: 'MonkTV riunisce il tuo abbonamento IPTV, le playlist M3U, il server Jellyfin e gli add-on Stremio in un’unica libreria, con locandine, guida TV e un player, su telefoni, tablet, TV, computer e browser.',
     get: 'Scarica MonkTV',
     code: 'Codice sorgente',
     version: 'Versione 0.1.0 alpha · Gratuito e open source',
@@ -200,19 +213,19 @@ const it: Strings = {
       },
       {
         title: 'TV in diretta con la guida',
-        body: 'Canali per categoria, guida TV, catch-up dove il tuo provider lo offre, pausa e riavvolgimento sui canali in diretta. Anche le liste di canali più lunghe restano veloci, persino sulle TV meno recenti.',
+        body: 'Canali per categoria, guida TV, catch-up dove il tuo provider lo offre, e pausa sui canali in diretta. Le liste di canali si caricano una pagina alla volta, così anche le più lunghe si aprono in fretta.',
       },
       {
         title: 'Un player con quello che serve',
-        body: 'Tracce audio e sottotitoli, sottotitoli dagli add-on, velocità di riproduzione, salto di sigla e riassunto, episodio successivo e picture in picture.',
+        body: 'Tracce audio e sottotitoli, velocità di riproduzione, episodio successivo e picture in picture su telefoni, tablet, computer e browser. Su molti dispositivi puoi anche aggiungere sottotitoli dagli add-on e saltare sigla e riassunto.',
       },
       {
         title: 'Profili e la tua libreria',
-        body: 'Profili con avatar, profili per bambini e PIN. Continua a guardare, Da guardare, Preferiti e le tue liste.',
+        body: 'Profili con avatar, profili per bambini senza contenuti per adulti né impostazioni, e PIN. Continua a guardare, Da guardare, Preferiti e le tue liste.',
       },
       {
         title: 'Su ogni dispositivo',
-        body: 'iPhone, iPad, Android, Android TV, Fire TV, Apple TV, TV Samsung, LG e Hisense, macOS, Windows, Linux e il browser, con le stesse funzioni su ognuno. In italiano e in inglese.',
+        body: 'iPhone, iPad, Android, Android TV, Fire TV, Apple TV, TV Samsung, LG e Hisense, macOS, Windows, Linux e il browser, come un’unica app con lo stesso aspetto su ognuno. In italiano e in inglese.',
       },
     ],
     screensTitle: 'Schermate',
@@ -224,6 +237,15 @@ const it: Strings = {
       phoneHome: 'Home su un telefono',
       phoneTitle: 'Un titolo su un telefono',
       browser: 'Home in un browser',
+    },
+    screensAlt: {
+      home: 'Home su una TV: un film in evidenza sopra file di locandine',
+      title: 'La pagina di un film su una TV, con Riproduci, la trama e titoli simili',
+      guide: 'La guida TV su una TV: i canali a sinistra, i programmi per orario',
+      player: 'Un film in riproduzione su una TV, con i comandi del player',
+      phoneHome: 'Home su un telefono, tema chiaro: un film in evidenza e file di locandine',
+      phoneTitle: 'La pagina di un film su un telefono, tema chiaro, con Riproduci e Fonti',
+      browser: 'Home in un browser, tema chiaro: un film in evidenza sopra una fila di locandine',
     },
     getTitle: 'Scarica',
     getIntro: `Le build sono nella ${a(links.releases, 'pagina delle release')} su GitHub. Per un dispositivo che non ne ha ancora una, puoi ${a(links.build, 'compilare MonkTV da te')}.`,
@@ -253,7 +275,7 @@ const it: Strings = {
     securityLink: 'Segnala un problema di sicurezza',
     logoTitle: 'Il logo',
     logo: 'Il logo è un monaco disegnato con un solo tratto di pennello. Nell’app il suo volto mostra anche cosa sta succedendo:',
-    moods: { still: 'In attesa', drawing: 'Caricamento', 'one-eye-open': 'Qualcosa non è andato', awake: 'Pronto' },
+    moods: { still: 'In attesa', drawing: 'Caricamento', 'one-eye-open': 'Qualcosa è andato storto', awake: 'Pronto' },
   },
   faq: {
     title: 'Domande e risposte · MonkTV',
@@ -266,7 +288,7 @@ const it: Strings = {
       },
       {
         q: 'Quali fonti posso aggiungere?',
-        a: 'Account Xtream, playlist M3U, portali Stalker, server Jellyfin e add-on Stremio. Aggiungine quante vuoi e scegli il loro ordine: il tasto Riproduci le prova in quell’ordine, e la pagina del titolo ti fa scegliere quella che vuoi.',
+        a: 'Account Xtream, playlist M3U, portali Stalker (nelle app per iPhone, iPad, Android, Android TV, Apple TV e Fire TV), server Jellyfin e add-on Stremio. Aggiungine quante vuoi e scegli il loro ordine: il tasto Riproduci le prova in quell’ordine, e la pagina del titolo ti fa scegliere quella che vuoi.',
       },
       {
         q: 'Da dove arrivano locandine e trame?',
@@ -289,8 +311,12 @@ const it: Strings = {
         a: `Telefoni, tablet, TV, computer e browser. L’${a('../#get', 'elenco dei dispositivi')} dice fin dove è stato provato ognuno.`,
       },
       {
+        q: 'MonkTV fa le stesse cose su ogni dispositivo?',
+        a: 'Ha lo stesso aspetto e funziona allo stesso modo, ma alcune cose dipendono da quello che il dispositivo permette. I portali Stalker richiedono le app per iPhone, iPad, Android, Android TV, Apple TV o Fire TV: i browser, le TV Samsung, LG e Hisense e l’app per computer non possono collegarsi. Il picture in picture non c’è sulle TV. I sottotitoli dagli add-on e il salto di sigla e riassunto non sono ancora su tutti i dispositivi.',
+      },
+      {
         q: 'È stabile?',
-        a: 'È una alpha. La usiamo ogni giorno sui nostri dispositivi e finora è stata molto stabile, ma alcuni dispositivi non sono ancora stati provati su hardware reale.',
+        a: 'È un’alpha. La usiamo ogni giorno sui nostri dispositivi e finora è stata molto stabile, ma alcuni dispositivi non sono ancora stati provati su hardware reale.',
       },
       {
         q: 'Come segnalo un bug o chiedo qualcosa?',
@@ -312,7 +338,7 @@ const it: Strings = {
     licence: `Codice sotto la ${a(links.licence, 'MPL-2.0')}; il nome e il logo di MonkTV no (${a(links.trademarks, 'marchi')}).`,
     tmdb: 'Questo prodotto usa le API di TMDB ma non è approvato né certificato da TMDB.',
     films: `I film nelle schermate sono gli open movie di Blender Studio, sotto CC BY (${a(links.credits, 'crediti')}).`,
-    site: `Questo sito non usa cookie né statistiche. È ospitato su GitHub Pages; il suo ${a(links.site, 'codice')} è su GitHub. Testo in ${a(links.allo, 'Allo')}.`,
+    site: `Questo sito non usa cookie né statistiche. È ospitato su GitHub Pages; il suo ${a(links.site, 'codice')} è su GitHub. Carattere: ${a(links.allo, 'Allo')}.`,
   },
 };
 

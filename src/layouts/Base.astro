@@ -5,8 +5,9 @@ import { asset, href, langs, links, strings, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
-  /** The page's path below its language's root: '' for home, 'faq/' for the FAQ. */
-  path: string;
+  /** The page's path below its language's root: '' for home, 'faq/' for the FAQ; null for a page with no address of
+   * its own (404), which then has no canonical, no alternates and a language link to the other home. */
+  path: string | null;
   title: string;
   description: string;
 }
@@ -27,16 +28,26 @@ const abs = (p: string) => new URL(p, Astro.site).href;
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#F2EBDD" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0F0D0B" media="(prefers-color-scheme: dark)" />
-    <link rel="canonical" href={abs(href(lang, path))} />
-    {langs.map((l) => <link rel="alternate" hreflang={l} href={abs(href(l, path))} />)}
-    <link rel="alternate" hreflang="x-default" href={abs(href('en', path))} />
+    {
+      path === null ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={abs(href(lang, path))} />
+          {langs.map((l) => (
+            <link rel="alternate" hreflang={l} href={abs(href(l, path))} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={abs(href('en', path))} />
+          <meta property="og:url" content={abs(href(lang, path))} />
+        </>
+      )
+    }
     <link rel="icon" href={asset('brand/icon-dark.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={asset('brand/icon-dark-512.png')} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MonkTV" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={abs(href(lang, path))} />
     <meta property="og:image" content={abs(asset('brand/card-link-1200.png'))} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -48,13 +59,13 @@ const abs = (p: string) => new URL(p, Astro.site).href;
     <a class="skip" href="#main">{t.skip}</a>
     <header class="wrap top">
       <a class="brand" href={href(lang)} aria-label={t.nav.home}>
-        <Themed name="lockup" alt="MonkTV" width={1170} height={366} />
+        <Themed name="lockup" alt="MonkTV" width={1170} height={366} eager />
       </a>
       <nav>
         <a href={`${href(lang)}#get`}>{t.nav.get}</a>
         <a href={href(lang, 'faq/')}>{t.nav.faq}</a>
         <a href={links.repo}>{t.nav.code}</a>
-        <a href={href(other, path)} hreflang={other} lang={other}>{strings[other].langName}</a>
+        <a href={href(other, path ?? '')} hreflang={other} lang={other}>{strings[other].langName}</a>
       </nav>
     </header>
     <main id="main">

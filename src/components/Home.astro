@@ -10,6 +10,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = strings[lang].home;
 const s = t.screens;
+const alt = t.screensAlt;
 const moods = ['still', 'drawing', 'one-eye-open', 'awake'] as const;
 const media = (name: string) => asset(`media/${name}.webp`);
 ---
@@ -30,20 +31,43 @@ const media = (name: string) => asset(`media/${name}.webp`);
   <div class="wrap tour">
     <figure class="shot">
       <div class="frame">
-        <picture>
-          <source srcset={media('tv-home')} media="(prefers-reduced-motion: reduce)" />
-          <img src={media('tv-tour')} alt={t.tourTv} width="1920" height="1080" decoding="async" />
-        </picture>
+        <video
+          src={asset('media/tv-tour.mp4')}
+          poster={media('tv-home')}
+          aria-label={t.tourTv}
+          width="1920"
+          height="1080"
+          autoplay
+          muted
+          loop
+          playsinline
+          controls
+          preload="metadata"></video>
       </div>
     </figure>
     <figure class="shot phone">
       <div class="frame">
-        <picture>
-          <source srcset={media('phone-home')} media="(prefers-reduced-motion: reduce)" />
-          <img src={media('phone-tour')} alt={t.tourPhone} width="541" height="1170" decoding="async" />
-        </picture>
+        <video
+          src={asset('media/phone-tour.mp4')}
+          poster={media('phone-home')}
+          aria-label={t.tourPhone}
+          width="541"
+          height="1170"
+          autoplay
+          muted
+          loop
+          playsinline
+          controls
+          preload="metadata"></video>
       </div>
     </figure>
+    <script is:inline>
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+        document.querySelectorAll('.tour video').forEach((v) => {
+          v.removeAttribute('autoplay');
+          v.pause();
+        });
+    </script>
   </div>
 
   <section class="wrap section" id="features" aria-labelledby="features-title">
@@ -66,15 +90,15 @@ const media = (name: string) => asset(`media/${name}.webp`);
       {
         (
           [
-            ['tv-home', s.home],
-            ['tv-title', s.title],
-            ['tv-guide', s.guide],
-            ['tv-player', s.player],
+            ['tv-home', s.home, alt.home],
+            ['tv-title', s.title, alt.title],
+            ['tv-guide', s.guide, alt.guide],
+            ['tv-player', s.player, alt.player],
           ] as const
-        ).map(([file, label]) => (
+        ).map(([file, label, text]) => (
           <figure class="shot">
             <div class="frame">
-              <img src={media(file)} alt={label} width="1920" height="1080" loading="lazy" decoding="async" />
+              <img src={media(file)} alt={text} width="1920" height="1080" loading="lazy" decoding="async" />
             </div>
             <figcaption class="caption">{label}</figcaption>
           </figure>
@@ -84,13 +108,13 @@ const media = (name: string) => asset(`media/${name}.webp`);
     <div class="gallery-row">
       <figure class="shot">
         <div class="frame">
-          <img src={media('phone-home')} alt={s.phoneHome} width="541" height="1170" loading="lazy" decoding="async" />
+          <img src={media('phone-home')} alt={alt.phoneHome} width="541" height="1170" loading="lazy" decoding="async" />
         </div>
         <figcaption class="caption">{s.phoneHome}</figcaption>
       </figure>
       <figure class="shot">
         <div class="frame">
-          <img src={media('phone-title')} alt={s.phoneTitle} width="541" height="1170" loading="lazy" decoding="async" />
+          <img src={media('phone-title')} alt={alt.phoneTitle} width="541" height="1170" loading="lazy" decoding="async" />
         </div>
         <figcaption class="caption">{s.phoneTitle}</figcaption>
       </figure>
@@ -98,7 +122,7 @@ const media = (name: string) => asset(`media/${name}.webp`);
         <div class="frame">
           <img
             src={media('desktop-browse')}
-            alt={s.browser}
+            alt={alt.browser}
             width="1440"
             height="688"
             loading="lazy"

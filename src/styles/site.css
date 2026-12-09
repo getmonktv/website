@@ -83,7 +83,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--page) var(--grain) repeat;
+  background-color: var(--page);
+  background-image: var(--grain);
   background-size: 240px;
   color: var(--text);
   font: 400 1.0625rem/1.55 'Allo', system-ui, sans-serif;
@@ -107,7 +108,7 @@ p {
 }
 
 a {
-  color: inherit;
+  color: var(--text);
   text-decoration: underline 1px;
   text-underline-offset: 0.12em;
 }
@@ -342,7 +343,8 @@ h3 {
   overflow: hidden;
 }
 
-.shot img {
+.shot img,
+.shot video {
   width: 100%;
   border-radius: calc(var(--r-panel) - var(--mount) - 1px);
 }
@@ -549,10 +551,6 @@ h3 {
 .faq section p {
   margin-top: 8px;
   color: var(--text2);
-}
-
-.faq section a {
-  color: var(--text);
 }
 
 /* Footer */
