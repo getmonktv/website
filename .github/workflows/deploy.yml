@@ -1,5 +1,7 @@
 name: Deploy
 
+# Every push builds the site; publishing to GitHub Pages runs only by hand (Actions › Deploy › Run workflow), once the
+# repository is public: on the organization's free plan Pages needs a public repository.
 on:
   push:
     branches: [main]
@@ -23,6 +25,7 @@ jobs:
         with:
           node-version: 24
   deploy:
+    if: github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-latest
     environment:

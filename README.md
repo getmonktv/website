@@ -1,6 +1,7 @@
 # MonkTV website
 
-The public site of [MonkTV](https://github.com/getmonktv/MonkTV), at https://getmonktv.github.io/website/. Two
+The public site of [MonkTV](https://github.com/getmonktv/MonkTV), to be served at https://getmonktv.github.io/website/
+(the repository is private until MonkTV goes public: not online yet). Two
 pages (home and questions), in English (`/`) and Italian (`/it/`), static, with no JavaScript, cookies or analytics.
 
 ```sh
@@ -9,7 +10,8 @@ pnpm dev      # http://localhost:4321/website/
 pnpm build    # type check, then dist/
 ```
 
-Every push to `main` deploys to GitHub Pages (`.github/workflows/deploy.yml`).
+Every push to `main` builds the site (`.github/workflows/deploy.yml`); it is published to GitHub Pages only by hand
+(Actions › Deploy › Run workflow), once the repository is public and Pages uses GitHub Actions as its source.
 
 ## Where things are
 
