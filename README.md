@@ -1,7 +1,7 @@
 # MonkTV website
 
 The public site of [MonkTV](https://github.com/getmonktv/MonkTV). Not online yet: no host has been chosen. Two
-pages (home and questions), in English (`/`) and Italian (`/it/`), static, with no cookies or analytics; its only script keeps the tour videos still for visitors who reduce motion.
+pages (home and questions), in English (`/`) and Italian (`/it/`), static, with no cookies or analytics.
 
 ```sh
 pnpm install
@@ -16,6 +16,13 @@ pages then get their canonical address, language alternates and link preview.
 
 - `src/i18n.ts`: every word, in both languages, and the links. Change a text in both languages in the same commit.
 - `src/components/Home.astro`, `Faq.astro`: the two pages; `src/pages/` only picks the language.
+- `src/components/Monk.astro`, `MonkDefs.astro`, `src/styles/monk.css`: the monk, built from the app's own mark
+  layers (`src/assets/mark/`, copies of the app's `docs/design/mark/` and `docs/design/brush/rule.svg`), in his moods
+  and moving with the app's verbs (`docs/motion.md`): the launch on the home page (the ensō wiped in, the Play
+  stamped, he wakes, then blinks), the logo's moods to try, the ring over the tour videos while they load, the footer's
+  monk waking. Only opacity and transform; with reduced motion only fades.
+- `src/scripts/site.ts`: the only script: sections rise into view, the moods, the footer's wake, the tour's ring.
+  Without it every page reads the same, still.
 - `src/styles/site.css`: the look, MonkTV's Ink & seal (`docs/design.md` in the app's repository): Paper by day,
   Night after dark, flat colour, Allo for all text, vermilion only inside the logo.
 - `public/brand/`, `public/media/`: copies of the app repository's `docs/design/brand/` and `docs/media/`. Update them

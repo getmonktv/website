@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Themed from '../components/Themed.astro';
+import Monk from '../components/Monk.astro';
 import { href, strings } from '../i18n';
 
 // GitHub Pages serves this for every missing address, in English: one line in Italian follows.
@@ -10,7 +10,7 @@ const it = strings.it.notFound;
 
 <Base lang="en" path={null} title={t.title} description={t.h1}>
   <div class="wrap lost">
-    <Themed name="mark-one-eye-open" alt="" width={200} height={200} eager />
+    <Monk mood="one-eye-open" />
     <h1 class="display">{t.h1}</h1>
     <p class="muted" lang="it">{it.h1}</p>
     <div class="actions">

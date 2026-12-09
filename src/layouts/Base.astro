@@ -1,6 +1,9 @@
 ---
 import '../styles/site.css';
+import '../styles/monk.css';
 import Themed from '../components/Themed.astro';
+import Monk from '../components/Monk.astro';
+import MonkDefs from '../components/MonkDefs.astro';
 import { asset, href, langs, links, strings, type Lang } from '../i18n';
 
 interface Props {
@@ -27,6 +30,7 @@ const abs = (p: string) => new URL(p, site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <meta name="theme-color" content="#F2EBDD" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0F0D0B" media="(prefers-color-scheme: dark)" />
     {
@@ -63,6 +67,7 @@ const abs = (p: string) => new URL(p, site).href;
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
+    <MonkDefs />
     <a class="skip" href="#main">{t.skip}</a>
     <header class="wrap top">
       <a class="brand" href={href(lang)} aria-label={t.nav.home}>
@@ -79,12 +84,15 @@ const abs = (p: string) => new URL(p, site).href;
       <slot />
     </main>
     <footer class="wrap foot">
-      <Themed name="mark-still" alt="" width={200} height={200} />
+      <Monk mood="still" class="foot-monk" data-wake="" />
       <p>{t.footer.content}</p>
       <p set:html={t.footer.licence} />
       <p>{t.footer.tmdb}</p>
       <p set:html={t.footer.films} />
       <p set:html={t.footer.site} />
     </footer>
+    <script>
+      import '../scripts/site';
+    </script>
   </body>
 </html>

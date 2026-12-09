@@ -1,0 +1,282 @@
+/* The monk's moods and verbs, as MonkTV's docs/motion.md times them: only opacity and transform, from the
+   origins of docs/design.md › Layers. With reduced motion a mood swaps with a fade and nothing turns or grows. */
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.monk {
+  display: block;
+  overflow: visible;
+  fill: currentColor;
+  --enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --stamp: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --lap: cubic-bezier(0.45, 0.05, 0.35, 1);
+  --wipe-in: cubic-bezier(0.4, 0, 1, 1);
+  --wipe-out: cubic-bezier(0.25, 0.5, 0.25, 1);
+}
+
+.monk * {
+  transform-box: view-box;
+}
+
+/* Every layer starts hidden; the mood shows its own. */
+.m-arc,
+.m-lids,
+.m-lidl,
+.m-eyes,
+.m-eyer,
+.m-stone,
+.m-seal {
+  opacity: 0;
+}
+
+.m-wipe {
+  display: none;
+}
+
+.m-blink-lids {
+  opacity: 0;
+}
+
+.m-ring {
+  transition: opacity 180ms linear;
+}
+
+.m-lids,
+.m-lidl {
+  transition: opacity 80ms linear;
+}
+
+/* Wake: the domed eyes grow from their centres' height, 160 ENTER. */
+.m-eyes,
+.m-eyer {
+  transform: scaleY(0.2);
+  transform-origin: 100px 119px;
+  transition:
+    opacity 160ms var(--enter),
+    transform 160ms var(--enter);
+}
+
+/* Stamp: the Play lands from 1.7 with an overshoot, from the board's (110, 79). */
+.m-seal {
+  fill: #e0432a;
+  transform: scale(1.7);
+  transform-origin: 110px 79px;
+  transition:
+    opacity 160ms linear,
+    transform 320ms var(--stamp);
+}
+
+.m-stone {
+  fill: #7a7166;
+}
+
+/* Draw: the ensō's first third turns about the centre over the ensō at 20 %. */
+.m-arc {
+  transform-origin: 100px 100px;
+}
+
+[data-mood='still'] .m-lids,
+[data-mood='drawing'] .m-lids,
+[data-mood='one-eye-open'] .m-lidl,
+[data-mood='one-eye-open'] .m-stone,
+[data-mood='drawing'] .m-arc {
+  opacity: 1;
+}
+
+[data-mood='awake'] .m-eyes,
+[data-mood='one-eye-open'] .m-eyer,
+[data-mood='still'] .m-seal,
+[data-mood='awake'] .m-seal {
+  opacity: 1;
+  transform: none;
+}
+
+/* Leaving One eye open, the red Play comes back over the Stone one without a stamp. */
+[data-mood='one-eye-open'] .m-seal {
+  transform: none;
+}
+
+[data-mood='drawing'] .m-ring {
+  opacity: 0.2;
+}
+
+.ring .m-ring {
+  opacity: 0.2;
+}
+
+.ring .m-arc {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-mood='drawing'] .m-arc,
+  .ring .m-arc {
+    animation: m-lap 1400ms var(--lap) infinite;
+  }
+
+  /* The launch: off (ink at .4, the Play Stone), the ensō wiped in from the brush start, then he lights up, the Play
+     is stamped and he wakes. Then he blinks now and then, the one loop while he is in view. */
+  .launch .m-wipe {
+    display: inline;
+    animation: m-out 0s 720ms both;
+  }
+  .launch .m-whole {
+    animation: m-in 0s 720ms both;
+  }
+  .launch .m-rot {
+    transform-origin: 100px 100px;
+  }
+  .launch .m-rot-a {
+    animation: m-turn 270ms var(--wipe-in) 150ms both;
+  }
+  .launch .m-ctr-a {
+    animation: m-unturn 270ms var(--wipe-in) 150ms both;
+  }
+  .launch .m-rot-b {
+    animation: m-turn 300ms var(--wipe-out) 420ms both;
+  }
+  .launch .m-ctr-b {
+    animation: m-unturn 300ms var(--wipe-out) 420ms both;
+  }
+  .launch .m-ink {
+    animation: m-lit 200ms linear 720ms both;
+  }
+  .launch .m-lids {
+    animation: m-out 80ms linear 980ms both;
+  }
+  .launch .m-eyes {
+    animation: m-wake 160ms var(--enter) 980ms both;
+  }
+  .launch .m-stone {
+    animation: m-out 0s 1140ms both;
+  }
+  .launch .m-seal {
+    animation: m-stamp 320ms var(--stamp) 820ms both;
+  }
+  .launch .m-blink-eyes {
+    transform-origin: 100px 119px;
+  }
+  .launch .m-blink-eyes {
+    animation: m-blink-eyes 7s linear 3s infinite;
+  }
+  .launch .m-blink-lids {
+    animation: m-blink-lids 7s linear 3s infinite;
+  }
+  .launch.paused .m-blink-eyes,
+  .launch.paused .m-blink-lids {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monk * {
+    transition-property: opacity !important;
+  }
+  .m-eyes,
+  .m-eyer,
+  .m-seal {
+    transform: none;
+  }
+}
+
+@keyframes m-lap {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes m-turn {
+  from {
+    transform: rotate(-180deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes m-unturn {
+  from {
+    transform: rotate(180deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes m-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes m-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes m-lit {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes m-wake {
+  from {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes m-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes m-blink-eyes {
+  95% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  96.7% {
+    opacity: 0;
+    transform: scaleY(1);
+  }
+  97.5% {
+    opacity: 0;
+    transform: scaleY(0.2);
+    animation-timing-function: cubic-bezier(0.05, 0.7, 0.1, 1);
+  }
+  99.8% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+@keyframes m-blink-lids {
+  95% {
+    opacity: 0;
+  }
+  96.7%,
+  97.5% {
+    opacity: 1;
+  }
+  98.6% {
+    opacity: 0;
+  }
+}

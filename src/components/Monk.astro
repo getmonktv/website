@@ -1,0 +1,78 @@
+---
+// The monk in a mood, built from the layers MonkDefs.astro puts on the page: one drawing, only scaled. Moods change
+// which layers show; the verbs of MonkTV's docs/motion.md (wipe, draw, stamp, wake) move them (src/styles/monk.css).
+export type Mood = 'still' | 'drawing' | 'one-eye-open' | 'awake';
+
+interface Props {
+  mood: Mood;
+  /** The app's launch: the ensō wiped in, lit up, the Play stamped, then he wakes and blinks now and then. */
+  launch?: boolean;
+  /** Only his ring (Drawing over a picture: never his face on content). */
+  ring?: boolean;
+  /** The accessible name; without it the drawing is decorative. */
+  label?: string;
+  class?: string;
+  [data: `data-${string}`]: string;
+}
+
+const { mood, launch, ring, label, class: cls, ...data } = Astro.props;
+const half = (side: 'a' | 'b') => `url(#m-${side === 'a' ? 'right' : 'left'})`;
+---
+
+<svg
+  class:list={['monk', cls, { launch, ring }]}
+  viewBox="0 0 200 200"
+  data-mood={mood}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+  {...data}
+>
+  <g class="m-ink">
+    <g class="m-ring">
+      {
+        launch && (
+          <g class="m-wipe">
+            <g transform="rotate(293 100 100)">
+              {(['a', 'b'] as const).map((side) => (
+                <g clip-path={half(side)}>
+                  <g class={`m-rot m-rot-${side}`}>
+                    <g clip-path={half(side)}>
+                      <g class={`m-rot m-ctr-${side}`}>
+                        <use href="#m-enso" transform="rotate(-293 100 100)" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              ))}
+            </g>
+          </g>
+        )
+      }
+      <use href="#m-enso" class="m-whole" />
+    </g>
+    <use href="#m-arc" class="m-arc" />
+    {
+      !ring && (
+        <>
+          <use href="#m-lids" class="m-lids" />
+          <use href="#m-lid-left" class="m-lidl" />
+          {launch && <use href="#m-lids" class="m-blink-lids" />}
+        </>
+      )
+    }
+  </g>
+  {
+    !ring && (
+      <>
+        <g class="m-blink-eyes">
+          <use href="#m-eyes" class="m-eyes" />
+        </g>
+        <use href="#m-eye-right" class="m-eyer" />
+        <use href="#m-play" class="m-stone" />
+        <use href="#m-play" class="m-seal" />
+      </>
+    )
+  }
+</svg>

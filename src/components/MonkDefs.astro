@@ -1,0 +1,36 @@
+---
+// The monk's layers, once per page, from the app's masters (MonkTV docs/design/mark/, copied unchanged into
+// src/assets/mark/). Each layer is drawn in the colour its <use> gives it: the text colour for the ink (Ink by day,
+// Paper by night, the mark's own swap), Seal or Stone for the Play.
+import still from '../assets/mark/still.svg?raw';
+import awake from '../assets/mark/awake.svg?raw';
+import oneEyeOpen from '../assets/mark/one-eye-open.svg?raw';
+import drawing from '../assets/mark/drawing.svg?raw';
+import rule from '../assets/mark/rule.svg?raw';
+
+const layer = (svg: string, id: string): string => {
+  const m = svg.match(new RegExp(`<g id="${id}"[^>]*>([\\s\\S]*?)</g>`));
+  if (!m) throw new Error(`The mark has no layer ${id}`);
+  return m[1]!;
+};
+const inner = (svg: string): string => svg.match(/<g [^>]*>([\s\S]*?)<\/g>/)![1]!;
+
+const layers = {
+  'm-enso': layer(still, 'enso'),
+  'm-lids': layer(still, 'lids'),
+  'm-eyes': layer(awake, 'eyes'),
+  'm-lid-left': layer(oneEyeOpen, 'lid-left'),
+  'm-eye-right': layer(oneEyeOpen, 'eye-right'),
+  'm-play': layer(still, 'seal'),
+  'm-arc': layer(drawing, 'arc'),
+  'm-rule': inner(rule),
+};
+---
+
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="m-right" clipPathUnits="userSpaceOnUse"><rect x="100" y="-50" width="150" height="300"></rect></clipPath>
+    <clipPath id="m-left" clipPathUnits="userSpaceOnUse"><rect x="-50" y="-50" width="150" height="300"></rect></clipPath>
+    {Object.entries(layers).map(([id, paths]) => <g id={id} set:html={paths} />)}
+  </defs>
+</svg>

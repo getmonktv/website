@@ -113,8 +113,9 @@ const en = {
     contribute: 'How to contribute',
     securityLink: 'Report a security issue',
     logoTitle: 'The logo',
-    logo: 'The logo is a monk drawn with a single brush stroke. In the app, his face also shows what is happening:',
+    logo: 'The logo is a monk drawn with a single brush stroke. In the app, his face also shows what is happening. Try it:',
     moods: { still: 'Idle', drawing: 'Loading', 'one-eye-open': 'Something went wrong', awake: 'Ready' },
+    moodLabel: 'The MonkTV logo, showing the chosen state',
   },
   faq: {
     title: 'Questions and answers · MonkTV',
@@ -274,8 +275,9 @@ const it: Strings = {
     contribute: 'Come contribuire',
     securityLink: 'Segnala un problema di sicurezza',
     logoTitle: 'Il logo',
-    logo: 'Il logo è un monaco disegnato con un solo tratto di pennello. Nell’app il suo volto mostra anche cosa sta succedendo:',
+    logo: 'Il logo è un monaco disegnato con un solo tratto di pennello. Nell’app il suo volto mostra anche cosa sta succedendo. Prova:',
     moods: { still: 'In attesa', drawing: 'Caricamento', 'one-eye-open': 'Qualcosa è andato storto', awake: 'Pronto' },
+    moodLabel: 'Il logo di MonkTV, nello stato scelto',
   },
   faq: {
     title: 'Domande e risposte · MonkTV',

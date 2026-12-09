@@ -1,0 +1,17 @@
+---
+// A section heading with the app's brush rule (MonkTV docs/design/brush/rule.svg) under it, wiped in from the left
+// when the section comes into view.
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<div class="sec-head reveal">
+  <h2 id={id}>{title}</h2>
+  <svg class="brush-rule" viewBox="0 0 420 12" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <use href="#m-rule"></use>
+  </svg>
+</div>

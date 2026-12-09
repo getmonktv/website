@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import Themed from './Themed.astro';
+import Monk from './Monk.astro';
+import Rule from './Rule.astro';
 import { asset, links, strings, type Lang } from '../i18n';
 
 interface Props {
@@ -17,18 +18,18 @@ const media = (name: string) => asset(`media/${name}.webp`);
 
 <Base lang={lang} path="" title={t.title} description={t.description}>
   <section class="wrap hero">
-    <Themed class="hero-art" name="hero" alt={t.heroAlt} width={1500} height={560} eager />
-    <h1 class="display">{t.h1}</h1>
-    <p class="lede">{t.lede}</p>
-    <div class="actions">
+    <Monk mood="awake" launch class="hero-monk" label={t.heroAlt} />
+    <h1 class="display rise" style="--d: 640ms">{t.h1}</h1>
+    <p class="lede rise" style="--d: 720ms">{t.lede}</p>
+    <div class="actions rise" style="--d: 800ms">
       <a class="button solid" href="#get">{t.get}</a>
       <a class="button" href={links.repo}>{t.code}</a>
     </div>
-    <p class="caption">{t.version}</p>
-    <p class="note">{t.alpha}</p>
+    <p class="caption rise" style="--d: 860ms">{t.version}</p>
+    <p class="note rise" style="--d: 920ms">{t.alpha}</p>
   </section>
 
-  <div class="wrap tour">
+  <div class="wrap tour reveal">
     <figure class="shot">
       <div class="frame">
         <video
@@ -43,6 +44,7 @@ const media = (name: string) => asset(`media/${name}.webp`);
           playsinline
           controls
           preload="metadata"></video>
+        <span class="loading" aria-hidden="true"><Monk mood="drawing" ring /></span>
       </div>
     </figure>
     <figure class="shot phone">
@@ -59,23 +61,17 @@ const media = (name: string) => asset(`media/${name}.webp`);
           playsinline
           controls
           preload="metadata"></video>
+        <span class="loading" aria-hidden="true"><Monk mood="drawing" ring /></span>
       </div>
     </figure>
-    <script is:inline>
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches)
-        document.querySelectorAll('.tour video').forEach((v) => {
-          v.removeAttribute('autoplay');
-          v.pause();
-        });
-    </script>
   </div>
 
   <section class="wrap section" id="features" aria-labelledby="features-title">
-    <h2 id="features-title">{t.featuresTitle}</h2>
+    <Rule id="features-title" title={t.featuresTitle} />
     <ul class="features">
       {
-        t.features.map((f) => (
-          <li>
+        t.features.map((f, i) => (
+          <li class="reveal" style={`--i: ${i % 3}`}>
             <h3>{f.title}</h3>
             <p>{f.body}</p>
           </li>
@@ -85,7 +81,7 @@ const media = (name: string) => asset(`media/${name}.webp`);
   </section>
 
   <section class="wrap section rule" aria-labelledby="screens-title">
-    <h2 id="screens-title">{t.screensTitle}</h2>
+    <Rule id="screens-title" title={t.screensTitle} />
     <div class="gallery">
       {
         (
@@ -95,8 +91,8 @@ const media = (name: string) => asset(`media/${name}.webp`);
             ['tv-guide', s.guide, alt.guide],
             ['tv-player', s.player, alt.player],
           ] as const
-        ).map(([file, label, text]) => (
-          <figure class="shot">
+        ).map(([file, label, text], i) => (
+          <figure class="shot reveal" style={`--i: ${i % 2}`}>
             <div class="frame">
               <img src={media(file)} alt={text} width="1920" height="1080" loading="lazy" decoding="async" />
             </div>
@@ -105,7 +101,7 @@ const media = (name: string) => asset(`media/${name}.webp`);
         ))
       }
     </div>
-    <div class="gallery-row">
+    <div class="gallery-row reveal">
       <figure class="shot">
         <div class="frame">
           <img src={media('phone-home')} alt={alt.phoneHome} width="541" height="1170" loading="lazy" decoding="async" />
@@ -136,8 +132,8 @@ const media = (name: string) => asset(`media/${name}.webp`);
 
   <section class="wrap section rule" id="get" aria-labelledby="get-title">
     <div class="split">
-      <div class="intro">
-        <h2 id="get-title">{t.getTitle}</h2>
+      <div class="intro reveal">
+        <Rule id="get-title" title={t.getTitle} />
         <p set:html={t.getIntro} />
         <div class="actions">
           <a class="button solid" href={links.releases}>{t.releases}</a>
@@ -146,7 +142,7 @@ const media = (name: string) => asset(`media/${name}.webp`);
         <p class="muted" set:html={t.tryIt} />
         <p class="note">{t.contentNote}</p>
       </div>
-      <table class="devices">
+      <table class="devices reveal" style="--i: 1">
         <thead>
           <tr>
             <th scope="col">{t.device}</th>
@@ -168,8 +164,8 @@ const media = (name: string) => asset(`media/${name}.webp`);
   </section>
 
   <section class="wrap section rule open" aria-labelledby="free-title">
-    <div>
-      <h2 id="free-title">{t.freeTitle}</h2>
+    <div class="reveal">
+      <Rule id="free-title" title={t.freeTitle} />
       <p class="lede">{t.free}</p>
       <p>{t.private}</p>
       <div class="actions">
@@ -178,19 +174,19 @@ const media = (name: string) => asset(`media/${name}.webp`);
         <a class="button" href={links.security}>{t.securityLink}</a>
       </div>
     </div>
-    <div>
-      <h2 id="logo-title">{t.logoTitle}</h2>
+    <div class="stage reveal" style="--i: 1" data-stage>
+      <Rule id="logo-title" title={t.logoTitle} />
       <p>{t.logo}</p>
-      <ul class="moods" aria-labelledby="logo-title">
+      <Monk mood="still" class="stage-monk" label={t.moodLabel} />
+      <div class="mood-buttons" role="group" aria-labelledby="logo-title">
         {
-          moods.map((m) => (
-            <li>
-              <Themed name={`mark-${m}`} alt="" width={200} height={200} />
-              <span class="caption">{t.moods[m]}</span>
-            </li>
+          moods.map((m, i) => (
+            <button type="button" data-mood-button={m} aria-pressed={i === 0 ? 'true' : 'false'}>
+              {t.moods[m]}
+            </button>
           ))
         }
-      </ul>
+      </div>
     </div>
   </section>
 </Base>
