@@ -1,0 +1,27 @@
+---
+import { asset } from '../i18n';
+
+// A brand drawing in its two inks: `<name>-day.svg` on Paper, `<name>-night.svg` on Night, as the system's theme says.
+interface Props {
+  name: string;
+  alt: string;
+  width: number;
+  height: number;
+  class?: string;
+  eager?: boolean;
+}
+
+const { name, alt, width, height, class: cls, eager } = Astro.props;
+---
+
+<picture class={cls}>
+  <source srcset={asset(`brand/${name}-night.svg`)} media="(prefers-color-scheme: dark)" />
+  <img
+    src={asset(`brand/${name}-day.svg`)}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+  />
+</picture>

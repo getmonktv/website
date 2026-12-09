@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { strings, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = strings[lang].faq;
+---
+
+<Base lang={lang} path="faq/" title={t.title} description={t.description}>
+  <div class="wrap">
+    <h1 class="display page-head">{t.h1}</h1>
+    <div class="faq">
+      {
+        t.items.map((item) => (
+          <section>
+            <h2 class="h3">{item.q}</h2>
+            <p set:html={item.a} />
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Base>

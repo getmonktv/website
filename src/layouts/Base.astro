@@ -1,0 +1,72 @@
+---
+import '../styles/site.css';
+import Themed from '../components/Themed.astro';
+import { asset, href, langs, links, strings, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  /** The page's path below its language's root: '' for home, 'faq/' for the FAQ. */
+  path: string;
+  title: string;
+  description: string;
+}
+
+const { lang, path, title, description } = Astro.props;
+const t = strings[lang];
+const other = langs.find((l) => l !== lang)!;
+const abs = (p: string) => new URL(p, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F2EBDD" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F0D0B" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href={abs(href(lang, path))} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={abs(href(l, path))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(href('en', path))} />
+    <link rel="icon" href={asset('brand/icon-dark.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={asset('brand/icon-dark-512.png')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MonkTV" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(href(lang, path))} />
+    <meta property="og:image" content={abs(asset('brand/card-link-1200.png'))} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MonkTV" />
+    <meta property="og:locale" content={lang === 'it' ? 'it_IT' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="wrap top">
+      <a class="brand" href={href(lang)} aria-label={t.nav.home}>
+        <Themed name="lockup" alt="MonkTV" width={1170} height={366} />
+      </a>
+      <nav>
+        <a href={`${href(lang)}#get`}>{t.nav.get}</a>
+        <a href={href(lang, 'faq/')}>{t.nav.faq}</a>
+        <a href={links.repo}>{t.nav.code}</a>
+        <a href={href(other, path)} hreflang={other} lang={other}>{strings[other].langName}</a>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="wrap foot">
+      <Themed name="mark-still" alt="" width={200} height={200} />
+      <p>{t.footer.content}</p>
+      <p set:html={t.footer.licence} />
+      <p>{t.footer.tmdb}</p>
+      <p set:html={t.footer.films} />
+      <p set:html={t.footer.site} />
+    </footer>
+  </body>
+</html>

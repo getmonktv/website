@@ -1,0 +1,172 @@
+---
+import Base from '../layouts/Base.astro';
+import Themed from './Themed.astro';
+import { asset, links, strings, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = strings[lang].home;
+const s = t.screens;
+const moods = ['still', 'drawing', 'one-eye-open', 'awake'] as const;
+const media = (name: string) => asset(`media/${name}.webp`);
+---
+
+<Base lang={lang} path="" title={t.title} description={t.description}>
+  <section class="wrap hero">
+    <Themed class="hero-art" name="hero" alt={t.heroAlt} width={1500} height={560} eager />
+    <h1 class="display">{t.h1}</h1>
+    <p class="lede">{t.lede}</p>
+    <div class="actions">
+      <a class="button solid" href="#get">{t.get}</a>
+      <a class="button" href={links.repo}>{t.code}</a>
+    </div>
+    <p class="caption">{t.version}</p>
+    <p class="note">{t.alpha}</p>
+  </section>
+
+  <div class="wrap tour">
+    <figure class="shot">
+      <div class="frame">
+        <picture>
+          <source srcset={media('tv-home')} media="(prefers-reduced-motion: reduce)" />
+          <img src={media('tv-tour')} alt={t.tourTv} width="1920" height="1080" decoding="async" />
+        </picture>
+      </div>
+    </figure>
+    <figure class="shot phone">
+      <div class="frame">
+        <picture>
+          <source srcset={media('phone-home')} media="(prefers-reduced-motion: reduce)" />
+          <img src={media('phone-tour')} alt={t.tourPhone} width="541" height="1170" decoding="async" />
+        </picture>
+      </div>
+    </figure>
+  </div>
+
+  <section class="wrap section" id="features" aria-labelledby="features-title">
+    <h2 id="features-title">{t.featuresTitle}</h2>
+    <ul class="features">
+      {
+        t.features.map((f) => (
+          <li>
+            <h3>{f.title}</h3>
+            <p>{f.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap section rule" aria-labelledby="screens-title">
+    <h2 id="screens-title">{t.screensTitle}</h2>
+    <div class="gallery">
+      {
+        (
+          [
+            ['tv-home', s.home],
+            ['tv-title', s.title],
+            ['tv-guide', s.guide],
+            ['tv-player', s.player],
+          ] as const
+        ).map(([file, label]) => (
+          <figure class="shot">
+            <div class="frame">
+              <img src={media(file)} alt={label} width="1920" height="1080" loading="lazy" decoding="async" />
+            </div>
+            <figcaption class="caption">{label}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+    <div class="gallery-row">
+      <figure class="shot">
+        <div class="frame">
+          <img src={media('phone-home')} alt={s.phoneHome} width="541" height="1170" loading="lazy" decoding="async" />
+        </div>
+        <figcaption class="caption">{s.phoneHome}</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="frame">
+          <img src={media('phone-title')} alt={s.phoneTitle} width="541" height="1170" loading="lazy" decoding="async" />
+        </div>
+        <figcaption class="caption">{s.phoneTitle}</figcaption>
+      </figure>
+      <figure class="shot wide">
+        <div class="frame">
+          <img
+            src={media('desktop-browse')}
+            alt={s.browser}
+            width="1440"
+            height="688"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="caption">{s.browser}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section rule" id="get" aria-labelledby="get-title">
+    <div class="split">
+      <div class="intro">
+        <h2 id="get-title">{t.getTitle}</h2>
+        <p set:html={t.getIntro} />
+        <div class="actions">
+          <a class="button solid" href={links.releases}>{t.releases}</a>
+          <a class="button" href={links.build}>{t.buildIt}</a>
+        </div>
+        <p class="muted" set:html={t.tryIt} />
+        <p class="note">{t.contentNote}</p>
+      </div>
+      <table class="devices">
+        <thead>
+          <tr>
+            <th scope="col">{t.device}</th>
+            <th scope="col">{t.tested}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            t.devices.map(([device, tested]) => (
+              <tr>
+                <th scope="row">{device}</th>
+                <td>{tested}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap section rule open" aria-labelledby="free-title">
+    <div>
+      <h2 id="free-title">{t.freeTitle}</h2>
+      <p class="lede">{t.free}</p>
+      <p>{t.private}</p>
+      <div class="actions">
+        <a class="button" href={links.repo}>{t.code}</a>
+        <a class="button" href={links.contributing}>{t.contribute}</a>
+        <a class="button" href={links.security}>{t.securityLink}</a>
+      </div>
+    </div>
+    <div>
+      <h2 id="logo-title">{t.logoTitle}</h2>
+      <p>{t.logo}</p>
+      <ul class="moods" aria-labelledby="logo-title">
+        {
+          moods.map((m) => (
+            <li>
+              <Themed name={`mark-${m}`} alt="" width={200} height={200} />
+              <span class="caption">{t.moods[m]}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
