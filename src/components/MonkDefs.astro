@@ -31,10 +31,11 @@ const layers = {
 
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
-    <clipPath id="m-right" clipPathUnits="userSpaceOnUse"><rect x="100" y="-50" width="150" height="300"></rect></clipPath>
-    <clipPath id="m-left" clipPathUnits="userSpaceOnUse"><rect x="-50" y="-50" width="150" height="300"></rect></clipPath>
-    <!-- The second half's fixed edge reaches half a unit past the first's, so the two leave no hairline (Monk.astro). -->
-    <clipPath id="m-left-out" clipPathUnits="userSpaceOnUse"><rect x="-50" y="-50" width="150.5" height="300"></rect></clipPath>
+    <!-- The wipe's half-planes, split along the brush start (293° clockwise from 12 o'clock). The second half's fixed
+         edge reaches half a unit past the first's, so the two leave no hairline (Monk.astro). -->
+    <clipPath id="m-right"><rect x="100" y="-50" width="150" height="300" transform="rotate(293 100 100)"></rect></clipPath>
+    <clipPath id="m-left"><rect x="-50" y="-50" width="150" height="300" transform="rotate(293 100 100)"></rect></clipPath>
+    <clipPath id="m-left-out"><rect x="-50" y="-50" width="150.5" height="300" transform="rotate(293 100 100)"></rect></clipPath>
     {Object.entries(layers).map(([id, paths]) => <g id={id} set:html={paths} />)}
   </defs>
 </svg>

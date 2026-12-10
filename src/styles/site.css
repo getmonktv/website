@@ -41,8 +41,14 @@
   --ring: #1b1713;
   --seal: #e0432a;
   --seal-deep: #b5321b;
+  --stone: #7a7166;
+  --paper: #f2ebdd;
+  --night: #0f0d0b;
   --enter: cubic-bezier(0.05, 0.7, 0.1, 1);
   --move: cubic-bezier(0.2, 0, 0, 1);
+  --stamp: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --lap: cubic-bezier(0.45, 0.05, 0.35, 1);
+  --wipe-in: cubic-bezier(0.4, 0, 1, 1);
   --wipe-out: cubic-bezier(0.25, 0.5, 0.25, 1);
   --grain: image-set(url('../assets/grain.png') 1x, url('../assets/grain@2x.png') 2x);
   --mount: 3px;
@@ -278,9 +284,6 @@ h3 {
   font-weight: 600;
   font-size: 1rem;
   text-decoration: none;
-}
-
-.button {
   transition:
     background-color 140ms var(--move),
     border-color 140ms var(--move),
@@ -296,7 +299,7 @@ h3 {
 .button.solid:active {
   background: var(--seal-deep);
   border-color: var(--seal-deep);
-  color: #f2ebdd;
+  color: var(--paper);
   opacity: 1;
   transition: none;
 }
@@ -368,6 +371,7 @@ h3 {
   border-radius: var(--r-panel);
   background: var(--surface);
   overflow: hidden;
+  position: relative;
 }
 
 .shot img,
@@ -634,7 +638,6 @@ h3 {
   text-align: center;
 }
 
-.lost img,
 .lost .monk {
   width: 128px;
   margin: 0 auto 24px;
@@ -654,10 +657,6 @@ h3 {
 
 /* Ring over a tour video until it plays: only his ring, on the player's scrim disc. */
 
-.shot .frame {
-  position: relative;
-}
-
 .loading {
   display: none;
 }
@@ -675,11 +674,27 @@ h3 {
   height: 56px;
   padding: 10px;
   border-radius: 50%;
-  background: rgb(15 13 11 / 0.8);
-  color: #f2ebdd;
+  background: color-mix(in srgb, var(--night) 80%, transparent);
+  color: var(--paper);
 }
 
 /* Motion: the hero rises after the monk wakes; sections rise as they come into view and their rule is brushed in. */
+
+@media screen {
+  .js .reveal {
+    opacity: 0;
+    transition: opacity 300ms linear;
+  }
+
+  .js .reveal.in {
+    opacity: 1;
+  }
+
+  /* Nothing turns while it is still hidden. */
+  .js .reveal:not(.in) .monk * {
+    animation-play-state: paused;
+  }
+}
 
 @media screen and (prefers-reduced-motion: no-preference) {
   .rise {
@@ -687,7 +702,6 @@ h3 {
   }
 
   .js .reveal {
-    opacity: 0;
     transform: translateY(24px);
     transition:
       opacity 300ms var(--enter) calc(var(--i, 0) * 70ms),
@@ -700,23 +714,11 @@ h3 {
   }
 
   .js .reveal.in {
-    opacity: 1;
     transform: none;
   }
 
   .js .reveal.in .brush-rule {
     transform: none;
-  }
-}
-
-@media screen and (prefers-reduced-motion: reduce) {
-  .js .reveal {
-    opacity: 0;
-    transition: opacity 300ms linear;
-  }
-
-  .js .reveal.in {
-    opacity: 1;
   }
 }
 

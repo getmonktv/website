@@ -86,7 +86,7 @@ const abs = (p: string) => new URL(p, site).href;
       <slot />
     </main>
     <footer class="wrap foot">
-      <Monk mood="still" class="foot-monk" data-wake="" />
+      <Monk mood="still" class="foot-monk" />
       <p>{t.footer.content}</p>
       <p set:html={t.footer.licence} />
       <p>{t.footer.tmdb}</p>

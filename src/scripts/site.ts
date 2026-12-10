@@ -1,10 +1,17 @@
 // The site's only behaviour: things rise into view, the logo's moods can be tried, the footer's monk wakes when the
-// visitor reaches him, and a ring turns over a tour video while it is really loading. The hero's launch is CSS.
+// visitor reaches him, and the tour videos play once in view, with a ring while they load. The hero's launch is CSS.
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const seen = (el: Element, onSeen: (seen: boolean) => void, margin = '0px') =>
-  new IntersectionObserver(([entry]) => onSeen(entry!.isIntersecting), { rootMargin: margin }).observe(el);
+/** Runs `then` the first time `el` comes into view. */
+const once = (el: Element, then: () => void, rootMargin = '0px') => {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry!.isIntersecting) return;
+    observer.disconnect();
+    then();
+  }, { rootMargin });
+  observer.observe(el);
+};
 
 const rise = new IntersectionObserver(
   (entries) => {
@@ -41,8 +48,8 @@ if (stage) {
   for (const event of ['pointerdown', 'focusin']) stage.addEventListener(event, stop);
   show(0);
   if (!reduced)
-    seen(stage, (on) => {
-      if (!on || toured) return;
+    once(stage, () => {
+      if (toured) return;
       toured = true;
       const step = (i: number) => {
         show(i);
@@ -52,28 +59,14 @@ if (stage) {
     });
 }
 
-const footMonk = document.querySelector<SVGElement>('[data-wake]');
-if (footMonk)
-  seen(
-    footMonk,
-    (on) => {
-      if (on) setTimeout(() => (footMonk.dataset.mood = 'awake'), 400);
-    },
-    '0px 0px -40px 0px',
-  );
+const footMonk = document.querySelector<SVGElement>('.foot-monk');
+if (footMonk) once(footMonk, () => setTimeout(() => (footMonk.dataset.mood = 'awake'), 400), '0px 0px -40px 0px');
 
-// The ring means loading and nothing else: it goes once the video plays, can play or fails, and at once where it
-// will not start by itself (reduced motion, or autoplay held back by the system, as in Low Power Mode).
+// The ring means loading and nothing else: it goes once a video plays or fails, or cannot start by itself (autoplay
+// held back by the system, as in Low Power Mode), and at once with reduced motion, where the tours wait for Play.
 document.querySelectorAll<HTMLVideoElement>('.tour video').forEach((video) => {
-  const ring = video.parentElement!.querySelector('.loading');
-  const done = () => ring?.remove();
-  if (reduced) {
-    video.removeAttribute('autoplay');
-    video.pause();
-    done();
-    return;
-  }
-  for (const event of ['canplay', 'playing', 'error']) video.addEventListener(event, done);
-  if (video.readyState >= 3 || video.error) done();
-  else video.play().then(done, done);
+  const done = () => video.parentElement!.querySelector('.loading')?.remove();
+  if (reduced) return done();
+  video.addEventListener('error', done);
+  once(video, () => video.play().then(done, done));
 });

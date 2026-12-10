@@ -1,6 +1,7 @@
 /* The monk's moods and verbs, as MonkTV's docs/motion.md times them: only opacity and transform, from the
-   origins of docs/design.md › Layers. Enter-only: what a mood shows arrives with its verb, what it hides goes at once
-   (the eyes closing: a 120 ms crossfade). With reduced motion a mood swaps with fades and Drawing is its pose. */
+   origins of docs/design.md › Layers, with the curves of site.css. Enter-only: what a mood shows arrives with its verb,
+   what it hides goes at once (the eyes closing: a 120 ms crossfade). With reduced motion a mood swaps with fades and
+   Drawing is its pose. */
 
 .defs {
   position: absolute;
@@ -13,11 +14,6 @@
   display: block;
   overflow: visible;
   fill: currentColor;
-  --enter: cubic-bezier(0.05, 0.7, 0.1, 1);
-  --stamp: cubic-bezier(0.3, 1.6, 0.5, 1);
-  --lap: cubic-bezier(0.45, 0.05, 0.35, 1);
-  --wipe-in: cubic-bezier(0.4, 0, 1, 1);
-  --wipe-out: cubic-bezier(0.25, 0.5, 0.25, 1);
 }
 
 .monk * {
@@ -30,10 +26,7 @@
 .m-lids,
 .m-lidl,
 .m-eyes,
-.m-eyer,
-.m-stone,
-.m-seal,
-.m-blink-lids {
+.m-eyer {
   opacity: 0;
 }
 
@@ -71,17 +64,20 @@
   transition: opacity 160ms var(--enter);
 }
 
-/* The Play: Stone under Seal. Stamp: the Seal lands from 1.7 with an overshoot, from the board's (110, 79); it goes at
-   once. Back from One eye open it fades in over the Stone one (already unscaled there), which leaves once it is
-   opaque. */
+/* The Play: the Seal over the Stone, one group as in the app. Stamp: it lands from 1.7 with an overshoot, from the
+   board's (110, 79); it goes at once in Drawing. One eye open turns it Stone: the Seal goes at once, and comes back
+   fading in over the Stone. */
+.m-play,
 .m-seal {
-  fill: #e0432a;
-  transform: scale(1.7);
   transform-origin: 110px 79px;
 }
 
-[data-mood='still'] .m-seal,
-[data-mood='awake'] .m-seal {
+.m-play {
+  opacity: 0;
+  transform: scale(1.7);
+}
+
+.monk:not([data-mood='drawing']) .m-play {
   opacity: 1;
   transform: none;
   transition:
@@ -89,18 +85,18 @@
     transform 320ms var(--stamp);
 }
 
+.m-seal {
+  fill: var(--seal);
+  transition: opacity 160ms linear;
+}
+
 [data-mood='one-eye-open'] .m-seal {
-  transform: none;
+  opacity: 0;
+  transition: none;
 }
 
 .m-stone {
-  fill: #7a7166;
-  transition: opacity 0s linear 160ms;
-}
-
-[data-mood='one-eye-open'] .m-stone {
-  opacity: 1;
-  transition-delay: 0s;
+  fill: var(--stone);
 }
 
 /* Draw: the ensō's first third turns about the centre over the ensō at 20 %. */
@@ -108,19 +104,16 @@
   transform-origin: 100px 100px;
 }
 
-[data-mood='drawing'] .m-arc,
-.ring .m-arc {
+[data-mood='drawing'] .m-arc {
   opacity: 1;
 }
 
-[data-mood='drawing'] .m-ring,
-.ring .m-ring {
+[data-mood='drawing'] .m-ring {
   opacity: 0.2;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-mood='drawing'] .m-arc,
-  .ring .m-arc {
+  [data-mood='drawing'] .m-arc {
     animation: m-lap 1400ms var(--lap) infinite;
   }
 
@@ -129,8 +122,9 @@
     animation: m-grow 160ms var(--enter);
   }
 
-  /* The launch: off (ink at .4, the Play Stone), the ensō wiped in from the brush start, then he lights up, the Play
-     is stamped and he wakes; one blink a little later, and he stays still. */
+  /* The launch: off (ink at .4, the Play Stone), the ensō wiped in from the brush start by two half-disc rotors, each
+     carrying a clip and the ensō turned back; then he lights up, the Seal is stamped and he wakes; one blink a little
+     later, and he stays still. */
   .launch .m-wipe {
     display: inline;
     animation: m-out 0s 720ms both;
@@ -141,43 +135,37 @@
   .launch .m-rot {
     transform-origin: 100px 100px;
   }
-  .launch .m-rot-a {
-    animation: m-turn 270ms var(--wipe-in) 150ms both;
+  .launch .m-ctr-a,
+  .launch .m-ctr-b {
+    --turn: 180deg;
   }
+  .launch .m-rot-a,
   .launch .m-ctr-a {
-    animation: m-unturn 270ms var(--wipe-in) 150ms both;
+    animation: m-turn 270ms var(--wipe-in) 150ms both;
   }
   /* Hidden until its turn: its fixed edge overlaps the first half's by half a unit. */
   .launch .m-half-b {
     animation: m-in 0s 420ms both;
   }
-  .launch .m-rot-b {
-    animation: m-turn 300ms var(--wipe-out) 420ms both;
-  }
+  .launch .m-rot-b,
   .launch .m-ctr-b {
-    animation: m-unturn 300ms var(--wipe-out) 420ms both;
+    animation: m-turn 300ms var(--wipe-out) 420ms both;
   }
   .launch .m-ink {
     animation: m-lit 200ms linear 720ms both;
   }
   .launch .m-lids {
-    animation: m-out 80ms linear 980ms both;
+    animation:
+      m-out 80ms linear 980ms both,
+      m-blink-lids 340ms linear 3200ms forwards;
   }
   .launch .m-eyes {
-    animation: m-wake 160ms var(--enter) 980ms both;
-  }
-  .launch .m-stone {
-    animation: m-out 0s 1140ms both;
+    animation:
+      m-wake 160ms var(--enter) 980ms both,
+      m-blink-eyes 340ms linear 3200ms forwards;
   }
   .launch .m-seal {
     animation: m-stamp 320ms var(--stamp) 820ms both;
-  }
-  .launch .m-blink-eyes {
-    transform-origin: 100px 119px;
-    animation: m-blink-eyes 340ms linear 3200ms both;
-  }
-  .launch .m-blink-lids {
-    animation: m-blink-lids 340ms linear 3200ms both;
   }
 }
 
@@ -198,18 +186,7 @@
 }
 @keyframes m-turn {
   from {
-    transform: rotate(-180deg);
-  }
-  to {
-    transform: none;
-  }
-}
-@keyframes m-unturn {
-  from {
-    transform: rotate(180deg);
-  }
-  to {
-    transform: none;
+    transform: rotate(var(--turn, -180deg));
   }
 }
 @keyframes m-in {
@@ -232,9 +209,6 @@
   from {
     opacity: 0.4;
   }
-  to {
-    opacity: 1;
-  }
 }
 @keyframes m-grow {
   from {
@@ -246,19 +220,11 @@
     opacity: 0;
     transform: scaleY(0.2);
   }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 @keyframes m-stamp {
   from {
     opacity: 0;
     transform: scale(1.7);
-  }
-  to {
-    opacity: 1;
-    transform: none;
   }
 }
 /* A blink: the lids for a moment, then the eyes wake again. */
@@ -275,6 +241,7 @@
   60% {
     opacity: 0;
     transform: scaleY(0.2);
+    /* ENTER, written out: a keyframe's curve does not take var() in every engine. */
     animation-timing-function: cubic-bezier(0.05, 0.7, 0.1, 1);
   }
   100% {
