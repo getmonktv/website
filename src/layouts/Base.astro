@@ -92,6 +92,7 @@ const abs = (p: string) => new URL(p, site).href;
       <p>{t.footer.tmdb}</p>
       <p set:html={t.footer.films} />
       <p set:html={t.footer.site} />
+      <p><a href={href(lang, 'privacy/')}>{t.nav.privacy}</a></p>
     </footer>
     <script>
       import '../scripts/site';

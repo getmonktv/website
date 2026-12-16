@@ -25,7 +25,7 @@ const a = (href: string, text: string) => `<a href="${href}">${text}</a>`;
 const en = {
   langName: 'English',
   skip: 'Skip to content',
-  nav: { get: 'Get it', faq: 'FAQ', code: 'GitHub', home: 'MonkTV home' },
+  nav: { get: 'Get it', faq: 'FAQ', code: 'GitHub', home: 'MonkTV home', privacy: 'Privacy' },
   home: {
     title: 'MonkTV: movies, series and live TV from your sources',
     description:
@@ -140,7 +140,7 @@ const en = {
       },
       {
         q: 'What does MonkTV know about me?',
-        a: 'Nothing. You don’t need an account, and there is no server of ours between you and your streams: your sources, passwords and links stay on your device.',
+        a: `Nothing. You don’t need an account, and there is no server of ours between you and your streams: your sources, passwords and links stay on your device. The ${a('../privacy/', 'privacy page')} lists every service the app talks to.`,
       },
       {
         q: 'Why doesn’t the browser version play some streams?',
@@ -172,6 +172,54 @@ const en = {
       },
     ],
   },
+  privacy: {
+    title: 'Privacy · MonkTV',
+    description: 'What MonkTV keeps on your device, which services it talks to and what they receive.',
+    h1: 'Privacy',
+    lede: 'Updated 16 December 2026. MonkTV has no account, no ads, no analytics and no crash reports, and no server of ours: we, its developers, receive nothing about you or what you watch. This page says what the app keeps on your device and which services it talks to on your behalf.',
+    items: [
+      {
+        q: 'What does MonkTV keep on my device?',
+        a: 'The sources you add and their sign-ins; the channel, film and series lists and the TV guide they send; your profiles (with their PINs and photos), watch history, lists, recent searches and settings; and cached posters and logos. On Android and Apple devices the sign-ins are kept in the system’s encrypted store (Keystore or Keychain). On TVs, Fire TV, browsers and computers they sit in the app’s own storage, which anyone with access to the device could read. Removing a source deletes its data; uninstalling the app deletes everything.',
+      },
+      {
+        q: 'Who receives my sign-ins and links?',
+        a: 'Only the source they belong to: your Xtream or Stalker provider, the host of your M3U playlist or guide, your Jellyfin server or the Stremio add-on you added. They never go to us or to the catalogs.',
+      },
+      {
+        q: 'Which services does the app talk to?',
+        a: `Besides your own sources, only these, and only for what MonkTV shows you:
+<br>• <b>TMDB</b>, for posters, details and search: the titles and people you open, what you type in Search, and your language and region (${a('https://www.themoviedb.org/privacy-policy', 'TMDB’s policy')}).
+<br>• <b>Cinemeta</b>, Stremio’s public catalog: the IMDb rating of a title you open, and the list of community add-ons when you browse it.
+<br>• <b>MDBList</b>, only for the lists you add to Home.
+<br>• <b>OpenSubtitles</b>, through the built-in subtitles add-on: which film or episode is playing, to offer subtitles. You can switch it off in Settings › Sources.
+<br>• <b>IntroDB</b>, <b>AniSkip</b> and the <b>ARM</b> anime map: which episode is playing, to find intros and recaps to skip.
+<br>• <b>YouTube</b>, for trailers on the devices that show them: which trailer plays. YouTube may set its own cookies (${a('https://policies.google.com/privacy', 'Google’s policy')}). Switch trailers off in Settings › Playback.
+<br>• The sites that host the channel logos and posters your sources and add-ons name.
+<br>Each of them sees your IP address, as any website you visit does. None of them receives your sources, sign-ins or links.`,
+      },
+      {
+        q: 'What does my device share?',
+        a: 'Things the system does for every app: voice search sends your voice to Google, Apple or your browser’s maker, only while you hold the microphone; on Android TV, Continue watching appears in the system’s row, which Google TV may sync with your Google account; the system’s media controls show what is playing; and your device’s own backups (Google, iCloud) may include the app’s data, without the sign-ins on Android. Typing on your phone stays on your home network.',
+      },
+      {
+        q: 'And in a browser?',
+        a: 'If you open MonkTV as a web page, the site that serves it sees your visit, like any website. Everything else above stays the same.',
+      },
+      {
+        q: 'Children',
+        a: 'MonkTV is not made for children, but it has kids’ profiles, which hide adult content and lock sources and settings. The app collects nothing about anyone, children included.',
+      },
+      {
+        q: 'My rights',
+        a: 'We hold no data about you, so there is nothing to see, correct or delete with us: your data is on your device, and you control it. For what a service above receives, its own privacy policy applies.',
+      },
+      {
+        q: 'Changes and contact',
+        a: `When the app starts to talk to a new service, this page changes first, with its date. Questions: ${a(links.issues, 'open an issue on GitHub')}, or write privately through the repository’s Security tab (${a(links.security, 'SECURITY.md')}).`,
+      },
+    ],
+  },
   notFound: { title: 'Page not found · MonkTV', h1: 'This page does not exist', back: 'Go to the home page' },
   footer: {
     content: 'MonkTV does not include any content. Only use it with sources you are allowed to watch.',
@@ -187,7 +235,7 @@ type Strings = typeof en;
 const it: Strings = {
   langName: 'Italiano',
   skip: 'Vai al contenuto',
-  nav: { get: 'Scarica', faq: 'Domande', code: 'GitHub', home: 'Pagina principale di MonkTV' },
+  nav: { get: 'Scarica', faq: 'Domande', code: 'GitHub', home: 'Pagina principale di MonkTV', privacy: 'Privacy' },
   home: {
     title: 'MonkTV: film, serie e TV in diretta dalle tue fonti',
     description:
@@ -302,7 +350,7 @@ const it: Strings = {
       },
       {
         q: 'Cosa sa MonkTV di me?',
-        a: 'Niente. Non serve un account, e tra te e i tuoi stream non c’è nessun nostro server: fonti, password e link restano sul tuo dispositivo.',
+        a: `Niente. Non serve un account, e tra te e i tuoi stream non c’è nessun nostro server: fonti, password e link restano sul tuo dispositivo. La ${a('../privacy/', 'pagina sulla privacy')} elenca ogni servizio con cui parla l’app.`,
       },
       {
         q: 'Perché la versione per browser non riproduce alcuni stream?',
@@ -331,6 +379,54 @@ const it: Strings = {
       {
         q: 'Posso usare il nome e il logo di MonkTV?',
         a: `Per scrivere di MonkTV, linkarlo o recensirlo, sì: i file sono nel ${a(links.brand, 'kit del marchio')}. Una versione modificata o un fork deve avere nome e icone propri, come spiega ${a(links.trademarks, 'TRADEMARKS.md')}.`,
+      },
+    ],
+  },
+  privacy: {
+    title: 'Privacy · MonkTV',
+    description: 'Cosa tiene MonkTV sul tuo dispositivo, con quali servizi parla e cosa ricevono.',
+    h1: 'Privacy',
+    lede: 'Aggiornata il 16 dicembre 2026. MonkTV non ha account, pubblicità, statistiche né segnalazioni di crash, e nessun nostro server: noi sviluppatori non riceviamo niente su di te o su cosa guardi. Questa pagina dice cosa tiene l’app sul tuo dispositivo e con quali servizi parla per conto tuo.',
+    items: [
+      {
+        q: 'Cosa tiene MonkTV sul mio dispositivo?',
+        a: 'Le fonti che aggiungi e i loro dati di accesso; le liste di canali, film e serie e la guida TV che inviano; i tuoi profili (con PIN e foto), la cronologia, le liste, le ricerche recenti e le impostazioni; e le locandine e i loghi in cache. Su Android e sui dispositivi Apple i dati di accesso stanno nell’archivio cifrato del sistema (Keystore o Portachiavi). Su TV, Fire TV, browser e computer stanno nell’archivio dell’app, che chiunque abbia accesso al dispositivo potrebbe leggere. Togliere una fonte cancella i suoi dati; disinstallare l’app cancella tutto.',
+      },
+      {
+        q: 'Chi riceve i miei dati di accesso e i miei link?',
+        a: 'Solo la fonte a cui appartengono: il tuo provider Xtream o Stalker, chi ospita la tua playlist M3U o la guida, il tuo server Jellyfin o l’add-on Stremio che hai aggiunto. Non arrivano mai a noi né ai cataloghi.',
+      },
+      {
+        q: 'Con quali servizi parla l’app?',
+        a: `Oltre alle tue fonti, solo questi, e solo per quello che MonkTV ti mostra:
+<br>• <b>TMDB</b>, per locandine, schede e ricerca: i titoli e le persone che apri, quello che scrivi in Cerca, la tua lingua e il tuo paese (${a('https://www.themoviedb.org/privacy-policy', 'privacy di TMDB')}).
+<br>• <b>Cinemeta</b>, il catalogo pubblico di Stremio: il voto IMDb del titolo che apri, e l’elenco degli add-on della community quando lo sfogli.
+<br>• <b>MDBList</b>, solo per le liste che aggiungi alla Home.
+<br>• <b>OpenSubtitles</b>, tramite l’add-on dei sottotitoli incluso: quale film o episodio stai guardando, per offrirti i sottotitoli. Puoi spegnerlo in Impostazioni › Fonti.
+<br>• <b>IntroDB</b>, <b>AniSkip</b> e la mappa anime <b>ARM</b>: quale episodio stai guardando, per trovare sigle e riassunti da saltare.
+<br>• <b>YouTube</b>, per i trailer sui dispositivi che li mostrano: quale trailer parte. YouTube può impostare i suoi cookie (${a('https://policies.google.com/privacy?hl=it', 'privacy di Google')}). Spegni i trailer in Impostazioni › Riproduzione.
+<br>• I siti che ospitano i loghi dei canali e le locandine indicati dalle tue fonti e dai tuoi add-on.
+<br>Ognuno vede il tuo indirizzo IP, come ogni sito che visiti. Nessuno riceve le tue fonti, i tuoi dati di accesso o i tuoi link.`,
+      },
+      {
+        q: 'Cosa condivide il mio dispositivo?',
+        a: 'Quello che il sistema fa per ogni app: la ricerca vocale invia la tua voce a Google, Apple o al produttore del browser, solo mentre tieni premuto il microfono; su Android TV, Continua a guardare compare nella riga del sistema, che Google TV può sincronizzare con il tuo account Google; i controlli multimediali del sistema mostrano cosa stai guardando; e i backup del dispositivo (Google, iCloud) possono includere i dati dell’app, senza i dati di accesso su Android. Scrivere dal telefono resta nella tua rete di casa.',
+      },
+      {
+        q: 'E nel browser?',
+        a: 'Se apri MonkTV come pagina web, il sito che la serve vede la tua visita, come ogni sito. Tutto il resto qui sopra non cambia.',
+      },
+      {
+        q: 'Minori',
+        a: 'MonkTV non è fatto per i bambini, ma ha i profili bambini, che nascondono i contenuti per adulti e bloccano fonti e impostazioni. L’app non raccoglie niente su nessuno, bambini compresi.',
+      },
+      {
+        q: 'I miei diritti',
+        a: 'Non abbiamo dati su di te, quindi non c’è niente da vedere, correggere o cancellare presso di noi: i tuoi dati sono sul tuo dispositivo e li controlli tu. Per quello che riceve uno dei servizi qui sopra vale la sua privacy policy.',
+      },
+      {
+        q: 'Modifiche e contatti',
+        a: `Quando l’app inizia a parlare con un nuovo servizio, prima cambia questa pagina, con la sua data. Domande: ${a(links.issues, 'apri una segnalazione su GitHub')}, oppure scrivi in privato dalla scheda Security del repository (${a(links.security, 'SECURITY.md')}).`,
       },
     ],
   },

@@ -4,16 +4,19 @@ import { strings, type Lang } from '../i18n';
 
 interface Props {
   lang: Lang;
+  /** The page's strings in i18n.ts, and its path below the language's root. */
+  page: 'faq' | 'privacy';
 }
 
-const { lang } = Astro.props;
-const t = strings[lang].faq;
+const { lang, page } = Astro.props;
+const t = strings[lang][page];
 ---
 
-<Base lang={lang} path="faq/" title={t.title} description={t.description}>
+<Base lang={lang} path={`${page}/`} title={t.title} description={t.description}>
   <div class="wrap">
     <h1 class="display page-head">{t.h1}</h1>
     <div class="faq">
+      {'lede' in t ? <p class="faq-lede">{t.lede}</p> : null}
       {
         t.items.map((item) => (
           <section>
