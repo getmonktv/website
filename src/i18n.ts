@@ -15,6 +15,7 @@ export const links = {
   credits: `${blob}/docs/media/CREDITS.md`,
   allo: 'https://github.com/joshpuckett/allo',
   site: 'https://github.com/getmonktv/website',
+  mail: 'mailto:getmonktv@gmail.com',
 };
 
 export type Lang = 'en' | 'it';
@@ -164,7 +165,7 @@ const en = {
       },
       {
         q: 'I found a security issue. Where do I report it?',
-        a: `Privately, through the repository’s Security tab, as ${a(links.security, 'SECURITY.md')} explains. Please do not open a public issue.`,
+        a: `Privately, by e-mail to ${a(links.mail, 'getmonktv@gmail.com')}, as ${a(links.security, 'SECURITY.md')} explains. Please do not open a public issue.`,
       },
       {
         q: 'Can I use the MonkTV name and logo?',
@@ -176,7 +177,7 @@ const en = {
     title: 'Privacy · MonkTV',
     description: 'What MonkTV keeps on your device, which services it talks to and what they receive.',
     h1: 'Privacy',
-    lede: 'Updated 16 December 2026. MonkTV has no account, no ads, no analytics and no crash reports, and no server of ours: we, its developers, receive nothing about you or what you watch. This page says what the app keeps on your device and which services it talks to on your behalf.',
+    lede: 'Updated 17 December 2026. MonkTV has no account, no ads, no analytics and no crash reports, and no server of ours: we, its developers, receive nothing about you or what you watch. This page says what the app keeps on your device and which services it talks to on your behalf.',
     items: [
       {
         q: 'What does MonkTV keep on my device?',
@@ -216,7 +217,7 @@ const en = {
       },
       {
         q: 'Changes and contact',
-        a: `When the app starts to talk to a new service, this page changes first, with its date. Questions: ${a(links.issues, 'open an issue on GitHub')}, or write privately through the repository’s Security tab (${a(links.security, 'SECURITY.md')}).`,
+        a: `When the app starts to talk to a new service, this page changes first, with its date. Questions: write to ${a(links.mail, 'getmonktv@gmail.com')}, or ${a(links.issues, 'open an issue on GitHub')} if they can be public.`,
       },
     ],
   },
@@ -374,7 +375,7 @@ const it: Strings = {
       },
       {
         q: 'Ho trovato un problema di sicurezza. Dove lo segnalo?',
-        a: `In privato, dalla scheda Security del repository, come spiega ${a(links.security, 'SECURITY.md')}. Per favore non aprire una segnalazione pubblica.`,
+        a: `In privato, per e-mail a ${a(links.mail, 'getmonktv@gmail.com')}, come spiega ${a(links.security, 'SECURITY.md')}. Per favore non aprire una segnalazione pubblica.`,
       },
       {
         q: 'Posso usare il nome e il logo di MonkTV?',
@@ -386,7 +387,7 @@ const it: Strings = {
     title: 'Privacy · MonkTV',
     description: 'Cosa tiene MonkTV sul tuo dispositivo, con quali servizi parla e cosa ricevono.',
     h1: 'Privacy',
-    lede: 'Aggiornata il 16 dicembre 2026. MonkTV non ha account, pubblicità, statistiche né segnalazioni di crash, e nessun nostro server: noi sviluppatori non riceviamo niente su di te o su cosa guardi. Questa pagina dice cosa tiene l’app sul tuo dispositivo e con quali servizi parla per conto tuo.',
+    lede: 'Aggiornata il 17 dicembre 2026. MonkTV non ha account, pubblicità, statistiche né segnalazioni di crash, e nessun nostro server: noi sviluppatori non riceviamo niente su di te o su cosa guardi. Questa pagina dice cosa tiene l’app sul tuo dispositivo e con quali servizi parla per conto tuo.',
     items: [
       {
         q: 'Cosa tiene MonkTV sul mio dispositivo?',
@@ -426,7 +427,7 @@ const it: Strings = {
       },
       {
         q: 'Modifiche e contatti',
-        a: `Quando l’app inizia a parlare con un nuovo servizio, prima cambia questa pagina, con la sua data. Domande: ${a(links.issues, 'apri una segnalazione su GitHub')}, oppure scrivi in privato dalla scheda Security del repository (${a(links.security, 'SECURITY.md')}).`,
+        a: `Quando l’app inizia a parlare con un nuovo servizio, prima cambia questa pagina, con la sua data. Domande: scrivi a ${a(links.mail, 'getmonktv@gmail.com')}, oppure ${a(links.issues, 'apri una segnalazione su GitHub')} se possono essere pubbliche.`,
       },
     ],
   },
