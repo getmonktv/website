@@ -1,16 +1,16 @@
 # MonkTV website
 
-The public site of [MonkTV](https://github.com/getmonktv/MonkTV). Not online yet: no host has been chosen. Two
+The public site of [MonkTV](https://github.com/getmonktv/MonkTV), at https://getmonktv.github.io/website/. Two
 pages (home and questions), in English (`/`) and Italian (`/it/`), static, with no cookies or analytics.
 
 ```sh
 pnpm install
-pnpm dev      # http://localhost:4321/
+pnpm dev      # http://localhost:4321/website/
 pnpm build    # type check, then dist/
 ```
 
-`dist/` is plain static files for any host. Once one is chosen, set its address as `site` in `astro.config.ts`: the
-pages then get their canonical address, language alternates and link preview.
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`). With a domain
+of our own, `site` in `astro.config.ts` becomes it and `base` goes.
 
 ## Where things are
 

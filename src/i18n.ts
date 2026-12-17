@@ -226,7 +226,7 @@ const en = {
     licence: `Code under the ${a(links.licence, 'MPL-2.0')}; the MonkTV name and logo are not (${a(links.trademarks, 'trademarks')}).`,
     tmdb: 'This product uses the TMDB API but is not endorsed or certified by TMDB.',
     films: `The films in the screenshots are Blender Studio’s open movies, under CC BY (${a(links.credits, 'credits')}).`,
-    site: `This site sets no cookies and has no analytics. Its ${a(links.site, 'source')} is on GitHub. Text set in ${a(links.allo, 'Allo')}.`,
+    site: `This site sets no cookies and has no analytics. It is hosted on GitHub Pages; its ${a(links.site, 'source')} is on GitHub. Text set in ${a(links.allo, 'Allo')}.`,
   },
 };
 
@@ -436,7 +436,7 @@ const it: Strings = {
     licence: `Codice sotto la ${a(links.licence, 'MPL-2.0')}; il nome e il logo di MonkTV no (${a(links.trademarks, 'marchi')}).`,
     tmdb: 'Questo prodotto usa le API di TMDB ma non è approvato né certificato da TMDB.',
     films: `I film nelle schermate sono gli open movie di Blender Studio, sotto CC BY (${a(links.credits, 'crediti')}).`,
-    site: `Questo sito non usa cookie né statistiche. Il suo ${a(links.site, 'codice')} è su GitHub. Carattere: ${a(links.allo, 'Allo')}.`,
+    site: `Questo sito non usa cookie né statistiche. È ospitato su GitHub Pages; il suo ${a(links.site, 'codice')} è su GitHub. Carattere: ${a(links.allo, 'Allo')}.`,
   },
 };
 
