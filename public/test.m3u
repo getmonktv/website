@@ -5,8 +5,8 @@
 # gives it, which is how the app finds it.
 # Live: test streams their vendors publish for player testing (Unified Streaming's test card, Amazon IVS's street
 # camera). Films: (CC) Blender Foundation | studio.blender.org, Creative Commons Attribution (Big Buck Bunny, Sintel,
-# Tears of Steel: CC BY 3.0; Wing It!: CC BY 4.0; Caminandes: Llamigos: CC BY), and two films in the US public domain
-# from the Internet Archive (His Girl Friday, Night of the Living Dead).
+# Tears of Steel: CC BY 3.0; Wing It!: CC BY 4.0; Caminandes: Llamigos: CC BY), and a film in the US public domain
+# from the Internet Archive (His Girl Friday). No violent or adult scenes: store testers rate what they see.
 #EXTINF:-1 tvg-id="test-card" tvg-name="Test Card" group-title="Live",Test Card
 https://demo.unified-streaming.com/k8s/live/stable/live.isml/.m3u8
 #EXTINF:-1 tvg-id="street-cam" tvg-name="Street Camera" group-title="Live",Street Camera
@@ -23,5 +23,3 @@ https://video.blender.org/object-storage/web_videos/0eb052d0-fd51-43e6-aa33-ecdb
 https://video.blender.org/object-storage/web_videos/23f3ef79-15dc-44c5-aa45-cf92e78a4509-1080.mp4
 #EXTINF:-1 group-title="Films",His Girl Friday (1940)
 https://archive.org/download/his_girl_friday/his_girl_friday.mp4
-#EXTINF:-1 group-title="Films",Night of the Living Dead (1968)
-https://archive.org/download/night_of_the_living_dead_dvd/Night.mp4
