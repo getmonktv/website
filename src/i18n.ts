@@ -177,7 +177,7 @@ const en = {
     title: 'Privacy · MonkTV',
     description: 'What MonkTV keeps on your device, which services it talks to and what they receive.',
     h1: 'Privacy',
-    lede: 'Updated 17 December 2026. MonkTV has no account, no ads, no analytics and no crash reports, and no server of ours: we, its developers, receive nothing about you or what you watch. This page says what the app keeps on your device and which services it talks to on your behalf.',
+    lede: 'Updated 18 December 2026. MonkTV has no account, no ads, no analytics and no crash reports, and no server of ours: we, its developers, receive nothing about you or what you watch. This page says what the app keeps on your device and which services it talks to on your behalf.',
     items: [
       {
         q: 'What does MonkTV keep on my device?',
@@ -194,7 +194,8 @@ const en = {
 <br>• <b>Cinemeta</b>, Stremio’s public catalog: the IMDb rating of a title you open, and the list of community add-ons when you browse it.
 <br>• <b>MDBList</b>, only for the lists you add to Home.
 <br>• <b>OpenSubtitles</b>, through the built-in subtitles add-on: which film or episode is playing, to offer subtitles. You can switch it off in Settings › Sources.
-<br>• <b>IntroDB</b>, <b>AniSkip</b> and the <b>ARM</b> anime map: which episode is playing, to find intros and recaps to skip.
+<br>• <b>IntroDB</b>, <b>AniSkip</b>, the <b>ARM</b> anime map and <b>Kitsu</b>: which episode is playing, to find intros and recaps to skip and to number an anime’s episodes.
+<br>• <b>ESPN</b>, for Sport and, if you have a source of channels, its row in Home: the competitions’ games of the day while you look at them, and the game you open (${a('https://privacy.thewaltdisneycompany.com/en/', 'Disney’s policy')}). Hide the row in Settings › Home.
 <br>• <b>YouTube</b>, for trailers on the devices that show them: which trailer plays. YouTube may set its own cookies (${a('https://policies.google.com/privacy', 'Google’s policy')}). Switch trailers off in Settings › Playback.
 <br>• The sites that host the channel logos and posters your sources and add-ons name.
 <br>Each of them sees your IP address, as any website you visit does. None of them receives your sources, sign-ins or links.`,
@@ -387,7 +388,7 @@ const it: Strings = {
     title: 'Privacy · MonkTV',
     description: 'Cosa tiene MonkTV sul tuo dispositivo, con quali servizi parla e cosa ricevono.',
     h1: 'Privacy',
-    lede: 'Aggiornata il 17 dicembre 2026. MonkTV non ha account, pubblicità, statistiche né segnalazioni di crash, e nessun nostro server: noi sviluppatori non riceviamo niente su di te o su cosa guardi. Questa pagina dice cosa tiene l’app sul tuo dispositivo e con quali servizi parla per conto tuo.',
+    lede: 'Aggiornata il 18 dicembre 2026. MonkTV non ha account, pubblicità, statistiche né segnalazioni di crash, e nessun nostro server: noi sviluppatori non riceviamo niente su di te o su cosa guardi. Questa pagina dice cosa tiene l’app sul tuo dispositivo e con quali servizi parla per conto tuo.',
     items: [
       {
         q: 'Cosa tiene MonkTV sul mio dispositivo?',
@@ -404,7 +405,8 @@ const it: Strings = {
 <br>• <b>Cinemeta</b>, il catalogo pubblico di Stremio: il voto IMDb del titolo che apri, e l’elenco degli add-on della community quando lo sfogli.
 <br>• <b>MDBList</b>, solo per le liste che aggiungi alla Home.
 <br>• <b>OpenSubtitles</b>, tramite l’add-on dei sottotitoli incluso: quale film o episodio stai guardando, per offrirti i sottotitoli. Puoi spegnerlo in Impostazioni › Fonti.
-<br>• <b>IntroDB</b>, <b>AniSkip</b> e la mappa anime <b>ARM</b>: quale episodio stai guardando, per trovare sigle e riassunti da saltare.
+<br>• <b>IntroDB</b>, <b>AniSkip</b>, la mappa anime <b>ARM</b> e <b>Kitsu</b>: quale episodio stai guardando, per trovare sigle e riassunti da saltare e numerare gli episodi di un anime.
+<br>• <b>ESPN</b>, per Sport e, se hai una fonte di canali, la sua riga in Home: le partite del giorno delle competizioni mentre le guardi, e la partita che apri (${a('https://privacy.thewaltdisneycompany.com/it/', 'privacy di Disney')}). Nascondi la riga in Impostazioni › Home.
 <br>• <b>YouTube</b>, per i trailer sui dispositivi che li mostrano: quale trailer parte. YouTube può impostare i suoi cookie (${a('https://policies.google.com/privacy?hl=it', 'privacy di Google')}). Spegni i trailer in Impostazioni › Riproduzione.
 <br>• I siti che ospitano i loghi dei canali e le locandine indicati dalle tue fonti e dai tuoi add-on.
 <br>Ognuno vede il tuo indirizzo IP, come ogni sito che visiti. Nessuno riceve le tue fonti, i tuoi dati di accesso o i tuoi link.`,
