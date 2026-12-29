@@ -177,7 +177,7 @@ const en = {
     title: 'Privacy · MonkTV',
     description: 'What MonkTV keeps on your device, which services it talks to and what they receive.',
     h1: 'Privacy',
-    lede: 'Updated 18 December 2026. MonkTV has no account, no ads, no analytics and no crash reports, and no server of ours: we, its developers, receive nothing about you or what you watch. This page says what the app keeps on your device and which services it talks to on your behalf.',
+    lede: 'Updated 29 December 2026. MonkTV has no account, no ads, no analytics and no crash reports, and no server of ours: we, its developers, receive nothing about you or what you watch. This page says what the app keeps on your device and which services it talks to on your behalf.',
     items: [
       {
         q: 'What does MonkTV keep on my device?',
@@ -185,7 +185,7 @@ const en = {
       },
       {
         q: 'Who receives my sign-ins and links?',
-        a: 'Only the source they belong to: your Xtream or Stalker provider, the host of your M3U playlist or guide, your Jellyfin server or the Stremio add-on you added. They never go to us or to the catalogs.',
+        a: 'Only the source they belong to: your Xtream or Stalker provider, the host of your M3U playlist or guide, your Jellyfin, Emby or Plex server, or the Stremio add-on you added. They never go to us or to the catalogs.',
       },
       {
         q: 'Which services does the app talk to?',
@@ -197,6 +197,8 @@ const en = {
 <br>• <b>IntroDB</b>, <b>AniSkip</b>, the <b>ARM</b> anime map and <b>Kitsu</b>: which episode is playing, to find intros and recaps to skip and to number an anime’s episodes.
 <br>• <b>ESPN</b>, for Sport and, if you have a source of channels, its row in Home: the competitions’ games of the day while you look at them, and the game you open (${a('https://privacy.thewaltdisneycompany.com/en/', 'Disney’s policy')}). Hide the row in Settings › Home.
 <br>• <b>YouTube</b>, for trailers on the devices that show them: which trailer plays. YouTube may set its own cookies (${a('https://policies.google.com/privacy', 'Google’s policy')}). Switch trailers off in Settings › Playback.
+<br>• <b>Plex</b> (plex.tv), only if you add Plex: your sign-in, on Plex’s own page, and where your server is (${a('https://www.plex.tv/about/privacy-legal/', 'Plex’s policy')}).
+<br>• <b>GitHub</b>, once a day in the apps you install yourself: which version is the latest, to tell you when a new one is out (${a('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'GitHub’s policy')}).
 <br>• The sites that host the channel logos and posters your sources and add-ons name.
 <br>Each of them sees your IP address, as any website you visit does. None of them receives your sources, sign-ins or links.`,
       },
@@ -388,7 +390,7 @@ const it: Strings = {
     title: 'Privacy · MonkTV',
     description: 'Cosa tiene MonkTV sul tuo dispositivo, con quali servizi parla e cosa ricevono.',
     h1: 'Privacy',
-    lede: 'Aggiornata il 18 dicembre 2026. MonkTV non ha account, pubblicità, statistiche né segnalazioni di crash, e nessun nostro server: noi sviluppatori non riceviamo niente su di te o su cosa guardi. Questa pagina dice cosa tiene l’app sul tuo dispositivo e con quali servizi parla per conto tuo.',
+    lede: 'Aggiornata il 29 dicembre 2026. MonkTV non ha account, pubblicità, statistiche né segnalazioni di crash, e nessun nostro server: noi sviluppatori non riceviamo niente su di te o su cosa guardi. Questa pagina dice cosa tiene l’app sul tuo dispositivo e con quali servizi parla per conto tuo.',
     items: [
       {
         q: 'Cosa tiene MonkTV sul mio dispositivo?',
@@ -396,7 +398,7 @@ const it: Strings = {
       },
       {
         q: 'Chi riceve i miei dati di accesso e i miei link?',
-        a: 'Solo la fonte a cui appartengono: il tuo provider Xtream o Stalker, chi ospita la tua playlist M3U o la guida, il tuo server Jellyfin o l’add-on Stremio che hai aggiunto. Non arrivano mai a noi né ai cataloghi.',
+        a: 'Solo la fonte a cui appartengono: il tuo provider Xtream o Stalker, chi ospita la tua playlist M3U o la guida, il tuo server Jellyfin, Emby o Plex, o l’add-on Stremio che hai aggiunto. Non arrivano mai a noi né ai cataloghi.',
       },
       {
         q: 'Con quali servizi parla l’app?',
@@ -408,6 +410,8 @@ const it: Strings = {
 <br>• <b>IntroDB</b>, <b>AniSkip</b>, la mappa anime <b>ARM</b> e <b>Kitsu</b>: quale episodio stai guardando, per trovare sigle e riassunti da saltare e numerare gli episodi di un anime.
 <br>• <b>ESPN</b>, per Sport e, se hai una fonte di canali, la sua riga in Home: le partite del giorno delle competizioni mentre le guardi, e la partita che apri (${a('https://privacy.thewaltdisneycompany.com/it/', 'privacy di Disney')}). Nascondi la riga in Impostazioni › Home.
 <br>• <b>YouTube</b>, per i trailer sui dispositivi che li mostrano: quale trailer parte. YouTube può impostare i suoi cookie (${a('https://policies.google.com/privacy?hl=it', 'privacy di Google')}). Spegni i trailer in Impostazioni › Riproduzione.
+<br>• <b>Plex</b> (plex.tv), solo se aggiungi Plex: il tuo accesso, sulla pagina di Plex, e dov’è il tuo server (${a('https://www.plex.tv/about/privacy-legal/', 'privacy di Plex')}).
+<br>• <b>GitHub</b>, una volta al giorno nelle app che installi da te: qual è l’ultima versione, per dirti quando ne esce una nuova (${a('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'privacy di GitHub')}).
 <br>• I siti che ospitano i loghi dei canali e le locandine indicati dalle tue fonti e dai tuoi add-on.
 <br>Ognuno vede il tuo indirizzo IP, come ogni sito che visiti. Nessuno riceve le tue fonti, i tuoi dati di accesso o i tuoi link.`,
       },
