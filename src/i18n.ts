@@ -30,10 +30,10 @@ const en = {
   home: {
     title: 'MonkTV: movies, series and live TV from your sources',
     description:
-      'A free, open-source player for your IPTV subscription, M3U playlists, Jellyfin server and Stremio add-ons, on phones, tablets, TVs, computers and the web.',
+      'A free, open-source player for your IPTV subscription, M3U playlists, Jellyfin, Emby or Plex server and Stremio add-ons, on phones, tablets, TVs, computers and the web.',
     heroAlt: 'MonkTV',
     h1: 'Movies, series and live TV from your own sources',
-    lede: 'MonkTV turns your IPTV subscription, M3U playlists, Jellyfin server and Stremio add-ons into one library, with posters, a TV guide and a player, on phones, tablets, TVs, computers and the web.',
+    lede: 'MonkTV turns your IPTV subscription, M3U playlists, Jellyfin, Emby or Plex server and Stremio add-ons into one library, with posters, a TV guide and a player, on phones, tablets, TVs, computers and the web.',
     get: 'Get MonkTV',
     code: 'Source code',
     version: 'Version 0.1.0 alpha · Free and open source',
@@ -129,7 +129,7 @@ const en = {
       },
       {
         q: 'Which sources can I add?',
-        a: 'Xtream accounts, M3U playlists, Stalker portals (in the apps for iPhone, iPad, Android, Android TV, Apple TV and Fire TV), Jellyfin servers and Stremio add-ons. Add as many as you want and choose their order: Play tries them in that order, and the title page lets you pick any of them.',
+        a: 'Xtream accounts, M3U playlists, Stalker portals (in the apps for iPhone, iPad, Android, Android TV, Apple TV and Fire TV), Jellyfin, Emby and Plex servers and Stremio add-ons. Add as many as you want and choose their order: Play tries them in that order, and the title page lets you pick any of them.',
       },
       {
         q: 'Where do posters and descriptions come from?',
@@ -243,10 +243,10 @@ const it: Strings = {
   home: {
     title: 'MonkTV: film, serie e TV in diretta dalle tue fonti',
     description:
-      'Un player gratuito e open source per il tuo abbonamento IPTV, le playlist M3U, il server Jellyfin e gli add-on Stremio, su telefoni, tablet, TV, computer e browser.',
+      'Un player gratuito e open source per il tuo abbonamento IPTV, le playlist M3U, il server Jellyfin, Emby o Plex e gli add-on Stremio, su telefoni, tablet, TV, computer e browser.',
     heroAlt: 'MonkTV',
     h1: 'Film, serie e TV in diretta dalle tue fonti',
-    lede: 'MonkTV riunisce il tuo abbonamento IPTV, le playlist M3U, il server Jellyfin e gli add-on Stremio in un’unica libreria, con locandine, guida TV e un player, su telefoni, tablet, TV, computer e browser.',
+    lede: 'MonkTV riunisce il tuo abbonamento IPTV, le playlist M3U, il server Jellyfin, Emby o Plex e gli add-on Stremio in un’unica libreria, con locandine, guida TV e un player, su telefoni, tablet, TV, computer e browser.',
     get: 'Scarica MonkTV',
     code: 'Codice sorgente',
     version: 'Versione 0.1.0 alpha · Gratuito e open source',
@@ -342,7 +342,7 @@ const it: Strings = {
       },
       {
         q: 'Quali fonti posso aggiungere?',
-        a: 'Account Xtream, playlist M3U, portali Stalker (nelle app per iPhone, iPad, Android, Android TV, Apple TV e Fire TV), server Jellyfin e add-on Stremio. Aggiungine quante vuoi e scegli il loro ordine: il tasto Riproduci le prova in quell’ordine, e la pagina del titolo ti fa scegliere quella che vuoi.',
+        a: 'Account Xtream, playlist M3U, portali Stalker (nelle app per iPhone, iPad, Android, Android TV, Apple TV e Fire TV), server Jellyfin, Emby e Plex e add-on Stremio. Aggiungine quante vuoi e scegli il loro ordine: il tasto Riproduci le prova in quell’ordine, e la pagina del titolo ti fa scegliere quella che vuoi.',
       },
       {
         q: 'Da dove arrivano locandine e trame?',
